@@ -29,6 +29,8 @@ Available at
 
 ## Features
 
+- The popup opens with the answer: whether and when a street or place you saved
+  loses power
 - Planned and unplanned outages for the selected distribution area and station,
   grouped by day
 - Today only, or today and the next three days
