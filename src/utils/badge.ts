@@ -1,7 +1,7 @@
 import { IOutage } from '../models';
 import { getUserOutages } from './outage-status';
 
-const BADGE_COLOR = '#d9232a';
+const BADGE_COLOR = '#1d1d1b';
 
 export async function updateBadge(
   outages: IOutage[],
