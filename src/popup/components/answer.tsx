@@ -18,6 +18,7 @@ import {
 export interface AnswerProps {
   cache: IOutageCache;
   userOutages: IOutage[];
+  endedOutage: IOutage | undefined;
   userStreet: string;
   stationLabel: string;
   locale: string;
@@ -27,6 +28,7 @@ export interface AnswerProps {
 export const Answer = ({
   cache,
   userOutages,
+  endedOutage,
   userStreet,
   stationLabel,
   locale,
@@ -104,7 +106,7 @@ export const Answer = ({
   const heading =
     cache.futureSearch && lastDate
       ? localize('answerClear', formatDayUntil(lastDate))
-      : localize('answerClearToday');
+      : localize(endedOutage ? 'answerNoMoreToday' : 'answerClearToday');
 
   return (
     <section className="answer">
@@ -112,6 +114,11 @@ export const Answer = ({
       <p className="answer-street">
         {checkedStreets.join(', ') || stationLabel}
       </p>
+      {endedOutage && (
+        <p className="answer-detail">
+          {localize('messageEnded', readTimeRange(endedOutage.time)?.end)}
+        </p>
+      )}
     </section>
   );
 };

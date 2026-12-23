@@ -134,6 +134,17 @@
   "answerClearToday": {
     "message": "No outages announced for today"
   },
+  "answerNoMoreToday": {
+    "message": "No more outages announced for today"
+  },
+  "messageEnded": {
+    "message": "Today's outage was due to end at $END$.",
+    "placeholders": {
+      "end": {
+        "content": "$1"
+      }
+    }
+  },
   "weekdaysOn": {
     "message": "on Sunday|on Monday|on Tuesday|on Wednesday|on Thursday|on Friday|on Saturday"
   },

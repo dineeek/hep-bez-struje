@@ -7,12 +7,17 @@
 - The popup opens with the answer: whether and when a street or place you saved
   loses power. During an outage it shows when the power should be back.
 - All outages of your station follow in one list, with your street highlighted
-- HEP's text is easier to read: names are no longer in capitals, "par" and "nep"
-  are spelled out, and a settlement that HEP writes twice shows once
-- Outages that ended earlier today are gray
+- HEP's text is easier to read: names are no longer in capitals, and "par" and
+  "nep" are spelled out
+- Outages that ended earlier today are gray, and the answer says when yours was
+  due to end
 - Refresh and settings stay in view while you scroll
 - Settings take one street or place per line
 - New icon, and a black badge in place of the red one
+
+### Fixes
+
+- A saved street with a house number such as 10/A now matches
 
 ### Stack
 

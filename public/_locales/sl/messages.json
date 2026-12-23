@@ -134,6 +134,17 @@
   "answerClearToday": {
     "message": "Danes ni napovedanih izpadov elektrike"
   },
+  "answerNoMoreToday": {
+    "message": "Danes ni več napovedanih izpadov elektrike"
+  },
+  "messageEnded": {
+    "message": "Današnji izpad naj bi se končal ob $END$.",
+    "placeholders": {
+      "end": {
+        "content": "$1"
+      }
+    }
+  },
   "weekdaysOn": {
     "message": "v nedeljo|v ponedeljek|v torek|v sredo|v četrtek|v petek|v soboto"
   },

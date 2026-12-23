@@ -157,6 +157,28 @@ test('popup says when no saved street has an outage', async ({
   await expect(popup.locator('.outage')).toHaveCount(4);
 });
 
+test('popup says when an outage of today should have ended', async ({
+  serviceWorker,
+  hepServer,
+  openExtensionPage
+}) => {
+  hepServer.serve({ 0: 'zagreb-ZG' });
+  await savePreferences(serviceWorker, false);
+  const popup = await openExtensionPage('popup.html');
+  const today = getHepToday();
+  await popup.clock.install({ time: new Date(`${today}T22:30:00+01:00`) });
+  await popup.reload();
+
+  await expect(popup.getByRole('heading', { level: 1 })).toHaveText(
+    await readMessage(popup, 'answerNoMoreToday')
+  );
+  await expect(popup.locator('.answer-detail')).toHaveText(
+    await popup.evaluate(() => chrome.i18n.getMessage('messageEnded', '10:00'))
+  );
+  await expect(popup.locator('.outage.has-ended')).toHaveCount(4);
+  await expect(popup.locator('.outage mark')).toHaveCount(0);
+});
+
 test('popup asks for a street when none is saved', async ({
   serviceWorker,
   openExtensionPage

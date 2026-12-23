@@ -134,6 +134,17 @@
   "answerClearToday": {
     "message": "Mára nincs bejelentett áramszünet"
   },
+  "answerNoMoreToday": {
+    "message": "Mára nincs több bejelentett áramszünet"
+  },
+  "messageEnded": {
+    "message": "A mai áramszünetnek $END$-kor kellett véget érnie.",
+    "placeholders": {
+      "end": {
+        "content": "$1"
+      }
+    }
+  },
   "weekdaysOn": {
     "message": "vasárnap|hétfőn|kedden|szerdán|csütörtökön|pénteken|szombaton"
   },

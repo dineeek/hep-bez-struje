@@ -49,10 +49,14 @@ const Popup = () => {
           preferences.street
         )
       : [];
-  const userOutages = days
+  const allUserOutages = days
     .flatMap(day => day.outages)
-    .filter(({ outage, userMatch }) => userMatch && !hasOutageEnded(outage))
+    .filter(({ userMatch }) => userMatch)
     .map(({ outage }) => outage);
+  const userOutages = allUserOutages.filter(outage => !hasOutageEnded(outage));
+  const endedOutage = allUserOutages
+    .filter(outage => hasOutageEnded(outage))
+    .at(-1);
 
   return (
     <main className="popup">
@@ -78,6 +82,7 @@ const Popup = () => {
           <Answer
             cache={cache}
             userOutages={userOutages}
+            endedOutage={endedOutage}
             userStreet={preferences.street}
             stationLabel={stationLabel}
             locale={locale}

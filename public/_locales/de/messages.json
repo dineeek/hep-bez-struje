@@ -134,6 +134,17 @@
   "answerClearToday": {
     "message": "Heute keine Stromausfälle angekündigt"
   },
+  "answerNoMoreToday": {
+    "message": "Heute keine weiteren Stromausfälle angekündigt"
+  },
+  "messageEnded": {
+    "message": "Der heutige Stromausfall sollte um $END$ Uhr enden.",
+    "placeholders": {
+      "end": {
+        "content": "$1"
+      }
+    }
+  },
   "weekdaysOn": {
     "message": "am Sonntag|am Montag|am Dienstag|am Mittwoch|am Donnerstag|am Freitag|am Samstag"
   },

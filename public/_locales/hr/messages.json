@@ -134,6 +134,17 @@
   "answerClearToday": {
     "message": "Danas nema najavljenih prekida"
   },
+  "answerNoMoreToday": {
+    "message": "Danas više nema najavljenih prekida"
+  },
+  "messageEnded": {
+    "message": "Današnji prekid trebao je završiti u $END$.",
+    "placeholders": {
+      "end": {
+        "content": "$1"
+      }
+    }
+  },
   "weekdaysOn": {
     "message": "u nedjelju|u ponedjeljak|u utorak|u srijedu|u četvrtak|u petak|u subotu"
   },
