@@ -1,5 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { IOutage } from '../../models';
 import { ErrorBoundary } from '../../shared/ErrorBoundary';
 import { setUpDocument } from '../../shared/set-up-document';
 import {
@@ -7,10 +8,14 @@ import {
   formatClockTime,
   getHepToday,
   getMessageLocale,
+  getSearchDates,
   getStationLabel,
-  localize
+  groupOutagesByDay,
+  hasOutageEnded,
+  localize,
+  readTimeRange
 } from '../../utils';
-import { Loader, OutageList, RefreshIcon, SettingsIcon } from '../components';
+import { Answer, OutageList } from '../components';
 import './popup.css';
 import { useOutages } from './use-outages';
 
@@ -18,91 +23,96 @@ const openOptions = (): void => {
   chrome.runtime.openOptionsPage();
 };
 
+const readEnd = (outage: IOutage): string =>
+  readTimeRange(outage.time)?.end ?? '';
+
 const Popup = () => {
   const { preferences, cache, isRefreshing, hasFailed, refresh } = useOutages();
   const locale = getMessageLocale();
-  const isConfigured = !!preferences?.powerStation;
 
-  return (
-    <main className="popup">
-      <header className="popup-header">
-        <img className="popup-icon" src="icons/no_power48.png" alt="" />
-        <div className="popup-heading">
-          <h1 className="title">{localize('extensionName')}</h1>
-          {preferences && isConfigured && (
-            <p className="station">
-              {getStationLabel(
-                preferences.distributionArea,
-                preferences.powerStation
-              )}
-            </p>
-          )}
-        </div>
-        <div className="header-actions">
-          {isConfigured && (
-            <button
-              type="button"
-              className={`icon-button ${isRefreshing ? 'is-spinning' : ''}`}
-              onClick={refresh}
-              disabled={isRefreshing}
-              aria-label={localize('buttonRefresh')}
-              title={localize('buttonRefresh')}
-            >
-              <RefreshIcon />
-            </button>
-          )}
-          <button
-            type="button"
-            className="icon-button"
-            onClick={openOptions}
-            aria-label={localize('buttonOpenOptions')}
-            title={localize('buttonOpenOptions')}
-          >
-            <SettingsIcon />
-          </button>
-        </div>
-      </header>
-
-      {preferences && !isConfigured && (
-        <div className="empty-state">
+  if (preferences && !preferences.powerStation) {
+    return (
+      <main className="popup">
+        <section className="answer empty-state">
           <p>{localize('messageNoOptionsSelectedPopup')}</p>
           <button type="button" className="text-button" onClick={openOptions}>
             {localize('buttonOpenOptions')}
           </button>
-        </div>
-      )}
+        </section>
+      </main>
+    );
+  }
 
-      {cache && hasFailed && (
-        <p className="notice" role="status">
-          {localize(
-            'messageRefreshFailed',
-            formatClockTime(cache.fetchedAt, locale)
-          )}
+  const stationLabel = preferences
+    ? getStationLabel(preferences.distributionArea, preferences.powerStation)
+    : '';
+  const days =
+    preferences && cache
+      ? groupOutagesByDay(
+          cache.outages,
+          getSearchDates(cache.futureSearch, cache.today),
+          preferences.street
+        )
+      : [];
+  const allUserOutages = days
+    .flatMap(day => day.outages)
+    .filter(({ userMatch }) => userMatch)
+    .map(({ outage }) => outage);
+  const userOutages = allUserOutages.filter(outage => !hasOutageEnded(outage));
+  const endedOutage = allUserOutages
+    .filter(outage => hasOutageEnded(outage))
+    .sort((one, other) => readEnd(one).localeCompare(readEnd(other)))
+    .at(-1);
+
+  return (
+    <main className="popup">
+      {!cache && !hasFailed && (
+        <p className="answer loading" role="status">
+          {localize('messageLoading')}
         </p>
       )}
 
-      {preferences && cache && (
-        <OutageList
-          cache={cache}
-          userStreet={preferences.street}
-          locale={locale}
-        />
-      )}
-
       {!cache && hasFailed && (
-        <div className="empty-state" role="alert">
+        <section className="answer empty-state" role="alert">
           <p>{localize('messageFetchNotificationsError')}</p>
-          {isConfigured && (
+          {preferences && (
             <button type="button" className="text-button" onClick={refresh}>
               {localize('buttonRefresh')}
             </button>
           )}
-        </div>
+        </section>
       )}
 
-      {isConfigured && !cache && !hasFailed && <Loader />}
+      {preferences && cache && (
+        <>
+          <Answer
+            cache={cache}
+            userOutages={userOutages}
+            endedOutage={endedOutage}
+            userStreet={preferences.street}
+            stationLabel={stationLabel}
+            locale={locale}
+            onOpenOptions={openOptions}
+          />
+          {hasFailed && (
+            <p className="notice" role="status">
+              {localize(
+                'messageRefreshFailed',
+                formatClockTime(cache.fetchedAt, locale)
+              )}
+            </p>
+          )}
+          <OutageList
+            cache={cache}
+            days={days}
+            userStreet={preferences.street}
+            stationLabel={stationLabel}
+            locale={locale}
+          />
+        </>
+      )}
 
-      {preferences && isConfigured && (
+      {preferences && (
         <footer className="popup-footer">
           {cache && (
             <span data-testid="updated">
@@ -120,9 +130,22 @@ const Popup = () => {
             )}
             target="_blank"
             rel="noreferrer"
+            aria-label={localize('linkHepPage')}
+            title={localize('linkHepPage')}
           >
-            {localize('linkHepPage')}
+            hep.hr
           </a>
+          <button
+            type="button"
+            className="link-button"
+            onClick={refresh}
+            disabled={isRefreshing}
+          >
+            {localize('buttonRefresh')}
+          </button>
+          <button type="button" className="link-button" onClick={openOptions}>
+            {localize('buttonOpenOptions')}
+          </button>
         </footer>
       )}
     </main>

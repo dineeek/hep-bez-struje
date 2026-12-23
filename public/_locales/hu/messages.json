@@ -18,10 +18,10 @@
     "message": "Utcáim vagy településeim"
   },
   "placeholderMyStreet": {
-    "message": "pl. Vukovarska, Sesvete"
+    "message": "pl. Vukovarska\nSesvete"
   },
   "hintMyStreet": {
-    "message": "Nem kötelező. Több utcát vagy települést vesszővel válasszon el."
+    "message": "Nem kötelező. Minden utcát vagy települést új sorba írjon."
   },
   "labelFutureSearch": {
     "message": "A következő három nap megjelenítése is"
@@ -87,31 +87,104 @@
   "linkHepPage": {
     "message": "Megnyitás a hep.hr oldalon"
   },
-  "tagUserStreet": {
-    "message": "Az Ön utcája"
-  },
-  "tagUserPlace": {
-    "message": "Az Ön települése"
-  },
-  "tagUnplanned": {
-    "message": "Üzemzavar"
-  },
-  "labelPlace": {
-    "message": "Hely: "
-  },
-  "labelStreet": {
-    "message": "Utca: "
-  },
-  "labelNote": {
-    "message": "Megjegyzés: "
-  },
-  "labelTime": {
-    "message": "Várható időtartam: "
-  },
   "notificationTitle": {
     "message": "Áramszünet az Ön utcájában"
   },
   "notificationTitlePlace": {
     "message": "Áramszünet az Ön településén"
+  },
+  "answerOutage": {
+    "message": "$DAY$ nem lesz áram",
+    "placeholders": {
+      "day": {
+        "content": "$1"
+      }
+    }
+  },
+  "answerRunning": {
+    "message": "Most nincs áram"
+  },
+  "timeFromTo": {
+    "message": "$START$ és $END$ között",
+    "placeholders": {
+      "start": {
+        "content": "$1"
+      },
+      "end": {
+        "content": "$2"
+      }
+    }
+  },
+  "timeUntil": {
+    "message": "$END$-ig",
+    "placeholders": {
+      "end": {
+        "content": "$1"
+      }
+    }
+  },
+  "answerClear": {
+    "message": "$DAY$ nincs bejelentett áramszünet",
+    "placeholders": {
+      "day": {
+        "content": "$1"
+      }
+    }
+  },
+  "answerNoMore": {
+    "message": "$DAY$ nincs több bejelentett áramszünet",
+    "placeholders": {
+      "day": {
+        "content": "$1"
+      }
+    }
+  },
+  "answerClearToday": {
+    "message": "Mára nincs bejelentett áramszünet"
+  },
+  "answerNoMoreToday": {
+    "message": "Mára nincs több bejelentett áramszünet"
+  },
+  "messageEnded": {
+    "message": "A mai áramszünetnek $END$-kor kellett véget érnie.",
+    "placeholders": {
+      "end": {
+        "content": "$1"
+      }
+    }
+  },
+  "weekdaysOn": {
+    "message": "vasárnap|hétfőn|kedden|szerdán|csütörtökön|pénteken|szombaton"
+  },
+  "weekdaysUntil": {
+    "message": "vasárnapig|hétfőig|keddig|szerdáig|csütörtökig|péntekig|szombatig"
+  },
+  "reasonPlanned": {
+    "message": "Tervezett munkálatok."
+  },
+  "reasonUnplanned": {
+    "message": "Üzemzavar."
+  },
+  "otherStreetsClear": {
+    "message": "$STREETS$: nincs áramszünet.",
+    "placeholders": {
+      "streets": {
+        "content": "$1"
+      }
+    }
+  },
+  "messageAddStreet": {
+    "message": "Adja meg az utcáját vagy települését, és itt láthatja, mikor lesz ott áramszünet."
+  },
+  "labelAllOutages": {
+    "message": "Minden áramszünet: $STATION$",
+    "placeholders": {
+      "station": {
+        "content": "$1"
+      }
+    }
+  },
+  "messageLoading": {
+    "message": "Adatok betöltése a hep.hr oldalról."
   }
 }

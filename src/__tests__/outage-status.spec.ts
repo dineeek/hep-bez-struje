@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { IOutage } from '../models';
-import { getUserOutages, hasOutageEnded } from '../utils/outage-status';
+import {
+  getUserOutages,
+  hasOutageEnded,
+  isOutageRunning
+} from '../utils/outage-status';
 
 const createOutage = (fields: Partial<IOutage>): IOutage => ({
   date: '2026-11-26',
@@ -56,6 +60,18 @@ describe('outage-status', () => {
     expect(
       hasOutageEnded(createOutage({ time: 'tijekom dana' }), AT_NOON_IN_ZAGREB)
     ).toBe(false);
+  });
+
+  it('should run an outage from its start until its end', () => {
+    const isRunning = (fields: Partial<IOutage>) =>
+      isOutageRunning(createOutage(fields), AT_NOON_IN_ZAGREB);
+
+    expect(isRunning({ time: '12:00 - 13:00' })).toBe(true);
+    expect(isRunning({ time: '12:01 - 13:00' })).toBe(false);
+    expect(isRunning({ time: '09:00 - 12:00' })).toBe(false);
+    expect(isRunning({ time: '11:00 - 02:00' })).toBe(true);
+    expect(isRunning({ time: 'tijekom dana' })).toBe(false);
+    expect(isRunning({ date: '2026-11-27' })).toBe(false);
   });
 
   it('should list outages on a user street that have not ended', () => {

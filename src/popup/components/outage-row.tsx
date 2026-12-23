@@ -1,59 +1,88 @@
+import { Fragment, ReactNode } from 'react';
 import { IOutage } from '../../models';
-import { formatTimeRange, localize, UserMatch } from '../../utils';
+import {
+  findUserMatch,
+  formatTimeRange,
+  hasOutageEnded,
+  isUserEntry,
+  localize,
+  readStreetEntries,
+  readTowns,
+  toNameCase
+} from '../../utils';
 
 export interface OutageRowProps {
   outage: IOutage;
-  userMatch: UserMatch | undefined;
+  userStreet: string;
 }
 
-export const OutageRow = ({ outage, userMatch }: OutageRowProps) => {
-  const isFault = outage.kind === 'unplanned';
-  const className = userMatch ? 'outage is-user-outage' : 'outage';
+export const OutageRow = ({ outage, userStreet }: OutageRowProps) => {
+  const hasEnded = hasOutageEnded(outage);
+  const userMatch = hasEnded ? undefined : findUserMatch(outage, userStreet);
+  const streets = readStreetEntries(outage.street);
+  const isPlaceInStreets = readTowns(outage.place).every(town =>
+    streets.some(({ settlement }) => settlement === town)
+  );
+  const place = isPlaceInStreets ? '' : toNameCase(outage.place);
+  const className = [
+    'outage',
+    userMatch && 'is-user-outage',
+    hasEnded && 'has-ended'
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <li className={className}>
-      <div className="outage-time">
-        <span>
-          <span className="visually-hidden">{localize('labelTime')}</span>
-          {formatTimeRange(outage.time)}
-        </span>
-        <span className="outage-flags">
-          {isFault && (
-            <span className="flag flag-fault">{localize('tagUnplanned')}</span>
+      <span className="outage-time">{formatTimeRange(outage.time)}</span>
+      <div>
+        <p>
+          {markIf(userMatch === 'place', place)}
+          {place && streets.length > 0 && ': '}
+          {streets.map((street, index) => {
+            const { settlement, name, numbers } = street;
+            const isMarked =
+              userMatch === 'street' && isUserEntry(street, userStreet);
+            const isFirstInSettlement =
+              settlement !== streets[index - 1]?.settlement;
+            const isWholeSettlement =
+              settlement === name &&
+              settlement !== streets[index + 1]?.settlement;
+
+            return (
+              <Fragment key={index}>
+                {index > 0 && ', '}
+                {settlement &&
+                  isFirstInSettlement &&
+                  !isWholeSettlement &&
+                  `${settlement}: `}
+                {markIf(
+                  isMarked,
+                  <>
+                    {name}
+                    {numbers && <span className="numbers"> {numbers}</span>}
+                  </>
+                )}
+              </Fragment>
+            );
+          })}
+          {outage.kind !== 'planned' && (
+            <>
+              {'. '}
+              <strong>
+                {outage.kind === 'unplanned'
+                  ? localize('reasonUnplanned')
+                  : outage.reason}
+              </strong>
+            </>
           )}
-          {outage.kind === 'other' && outage.reason && (
-            <span className="flag">{outage.reason}</span>
-          )}
-          {userMatch && (
-            <span className="flag">
-              {localize(
-                userMatch === 'place' ? 'tagUserPlace' : 'tagUserStreet'
-              )}
-            </span>
-          )}
-        </span>
+        </p>
+        {outage.note && <p className="outage-note">{outage.note}</p>}
       </div>
-
-      {outage.place && (
-        <p className="outage-place">
-          <span className="visually-hidden">{localize('labelPlace')}</span>
-          {outage.place}
-        </p>
-      )}
-
-      {outage.street && (
-        <p className="outage-street">
-          <span className="visually-hidden">{localize('labelStreet')}</span>
-          {outage.street}
-        </p>
-      )}
-
-      {outage.note && (
-        <p className="outage-note">
-          <span className="visually-hidden">{localize('labelNote')}</span>
-          {outage.note}
-        </p>
-      )}
     </li>
   );
 };
+
+function markIf(isMarked: boolean, text: ReactNode): ReactNode {
+  return isMarked ? <mark>{text}</mark> : text;
+}

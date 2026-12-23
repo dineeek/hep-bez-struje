@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   findUserMatch,
+  getCheckedStreets,
   isUserStreet,
   parseUserStreets
 } from '../utils/street-match';
@@ -42,6 +43,16 @@ describe('street-match', () => {
 
   it('should ignore a house number after the user street', () => {
     expect(isUserStreet(SESVETE_STREETS, 'Ozaljska 112a')).toBe(true);
+    expect(isUserStreet(SESVETE_STREETS, 'Ozaljska 10/A')).toBe(true);
+    expect(isUserStreet(SESVETE_STREETS, 'Ozaljska 10 a')).toBe(true);
+    expect(isUserStreet(SESVETE_STREETS, 'Ozaljska 2 i 4')).toBe(true);
+  });
+
+  it('should keep a number that belongs to the street name', () => {
+    expect(isUserStreet('ULICA 30. SVIBNJA 4', 'Ulica 30. svibnja 2')).toBe(
+      true
+    );
+    expect(isUserStreet('ULICA JAVORA 4', 'Ulica 30. svibnja')).toBe(false);
   });
 
   it('should ignore spaces around the user street', () => {
@@ -51,6 +62,13 @@ describe('street-match', () => {
   it('should not match a term shorter than three letters', () => {
     expect(isUserStreet(SESVETE_STREETS, 'a')).toBe(false);
     expect(isUserStreet(SESVETE_STREETS, 'A, 40')).toBe(false);
+  });
+
+  it('should not count a term that is too short to match as checked', () => {
+    expect(getCheckedStreets('Ilica, Iž, Savska 12')).toEqual([
+      'Ilica',
+      'Savska 12'
+    ]);
   });
 
   it('should not match when either side is empty', () => {

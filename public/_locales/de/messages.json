@@ -18,10 +18,10 @@
     "message": "Meine Straßen oder Orte"
   },
   "placeholderMyStreet": {
-    "message": "z. B. Vukovarska, Sesvete"
+    "message": "z. B. Vukovarska\nSesvete"
   },
   "hintMyStreet": {
-    "message": "Optional. Mehrere Straßen oder Orte mit Komma trennen."
+    "message": "Optional. Schreiben Sie jede Straße und jeden Ort in eine neue Zeile."
   },
   "labelFutureSearch": {
     "message": "Auch die nächsten drei Tage anzeigen"
@@ -77,7 +77,7 @@
     "message": "Einstellungen"
   },
   "labelUpdated": {
-    "message": "Aktualisiert um $TIME$ Uhr",
+    "message": "Stand: $TIME$ Uhr",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -87,31 +87,104 @@
   "linkHepPage": {
     "message": "Auf hep.hr öffnen"
   },
-  "tagUserStreet": {
-    "message": "Ihre Straße"
-  },
-  "tagUserPlace": {
-    "message": "Ihr Ort"
-  },
-  "tagUnplanned": {
-    "message": "Störung"
-  },
-  "labelPlace": {
-    "message": "Ort: "
-  },
-  "labelStreet": {
-    "message": "Straße: "
-  },
-  "labelNote": {
-    "message": "Hinweis: "
-  },
-  "labelTime": {
-    "message": "Erwartete Dauer: "
-  },
   "notificationTitle": {
     "message": "Stromausfall in Ihrer Straße"
   },
   "notificationTitlePlace": {
     "message": "Stromausfall in Ihrem Ort"
+  },
+  "answerOutage": {
+    "message": "$DAY$ kein Strom",
+    "placeholders": {
+      "day": {
+        "content": "$1"
+      }
+    }
+  },
+  "answerRunning": {
+    "message": "Gerade kein Strom"
+  },
+  "timeFromTo": {
+    "message": "von $START$ bis $END$ Uhr",
+    "placeholders": {
+      "start": {
+        "content": "$1"
+      },
+      "end": {
+        "content": "$2"
+      }
+    }
+  },
+  "timeUntil": {
+    "message": "bis $END$ Uhr",
+    "placeholders": {
+      "end": {
+        "content": "$1"
+      }
+    }
+  },
+  "answerClear": {
+    "message": "Bis $DAY$ keine Stromausfälle angekündigt",
+    "placeholders": {
+      "day": {
+        "content": "$1"
+      }
+    }
+  },
+  "answerNoMore": {
+    "message": "Bis $DAY$ keine weiteren Stromausfälle angekündigt",
+    "placeholders": {
+      "day": {
+        "content": "$1"
+      }
+    }
+  },
+  "answerClearToday": {
+    "message": "Heute keine Stromausfälle angekündigt"
+  },
+  "answerNoMoreToday": {
+    "message": "Heute keine weiteren Stromausfälle angekündigt"
+  },
+  "messageEnded": {
+    "message": "Der heutige Stromausfall sollte um $END$ Uhr enden.",
+    "placeholders": {
+      "end": {
+        "content": "$1"
+      }
+    }
+  },
+  "weekdaysOn": {
+    "message": "am Sonntag|am Montag|am Dienstag|am Mittwoch|am Donnerstag|am Freitag|am Samstag"
+  },
+  "weekdaysUntil": {
+    "message": "Sonntag|Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag"
+  },
+  "reasonPlanned": {
+    "message": "Geplante Arbeiten."
+  },
+  "reasonUnplanned": {
+    "message": "Störung."
+  },
+  "otherStreetsClear": {
+    "message": "$STREETS$: keine Stromausfälle.",
+    "placeholders": {
+      "streets": {
+        "content": "$1"
+      }
+    }
+  },
+  "messageAddStreet": {
+    "message": "Fügen Sie Ihre Straße oder Ihren Ort hinzu, dann steht hier, wann dort der Strom ausfällt."
+  },
+  "labelAllOutages": {
+    "message": "Alle Stromausfälle: $STATION$",
+    "placeholders": {
+      "station": {
+        "content": "$1"
+      }
+    }
+  },
+  "messageLoading": {
+    "message": "Daten von hep.hr werden geladen."
   }
 }

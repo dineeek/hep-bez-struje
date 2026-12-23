@@ -21,7 +21,7 @@ describe('outage-time', () => {
   });
 
   it('should format a time range with an en dash', () => {
-    expect(formatTimeRange('08:30 - 11:00')).toBe('08:30 – 11:00');
+    expect(formatTimeRange('08:30 - 11:00')).toBe('08:30–11:00');
   });
 
   it('should leave a text without a time range as it is', () => {

@@ -8,7 +8,8 @@ export const FIXTURE_NAMES = [
   'pula-121',
   'karlovac-KA',
   'rijeka-RI',
-  'bjelovar-BJ'
+  'bjelovar-BJ',
+  'ivanec-108'
 ] as const;
 
 export type FixtureName = (typeof FIXTURE_NAMES)[number];

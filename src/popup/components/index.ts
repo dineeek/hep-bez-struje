@@ -1,3 +1,2 @@
-export { RefreshIcon, SettingsIcon } from './icons';
-export { Loader } from './loader';
+export { Answer } from './answer';
 export { OutageList } from './outage-list';

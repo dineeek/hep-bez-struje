@@ -18,10 +18,10 @@
     "message": "Moje ulice ili mjesta"
   },
   "placeholderMyStreet": {
-    "message": "npr. Vukovarska, Sesvete"
+    "message": "npr. Vukovarska\nSesvete"
   },
   "hintMyStreet": {
-    "message": "Neobavezno. Više ulica ili mjesta odvojite zarezom."
+    "message": "Neobavezno. Svaku ulicu ili mjesto upišite u novi red."
   },
   "labelFutureSearch": {
     "message": "Prikaži i sljedeća tri dana"
@@ -87,31 +87,104 @@
   "linkHepPage": {
     "message": "Otvori na hep.hr"
   },
-  "tagUserStreet": {
-    "message": "Vaša ulica"
-  },
-  "tagUserPlace": {
-    "message": "Vaše mjesto"
-  },
-  "tagUnplanned": {
-    "message": "Kvar"
-  },
-  "labelPlace": {
-    "message": "Mjesto: "
-  },
-  "labelStreet": {
-    "message": "Ulica: "
-  },
-  "labelNote": {
-    "message": "Napomena: "
-  },
-  "labelTime": {
-    "message": "Očekivano trajanje: "
-  },
   "notificationTitle": {
     "message": "Prekid napajanja u vašoj ulici"
   },
   "notificationTitlePlace": {
     "message": "Prekid napajanja u vašem mjestu"
+  },
+  "answerOutage": {
+    "message": "$DAY$ bez struje",
+    "placeholders": {
+      "day": {
+        "content": "$1"
+      }
+    }
+  },
+  "answerRunning": {
+    "message": "Sada bez struje"
+  },
+  "timeFromTo": {
+    "message": "od $START$ do $END$",
+    "placeholders": {
+      "start": {
+        "content": "$1"
+      },
+      "end": {
+        "content": "$2"
+      }
+    }
+  },
+  "timeUntil": {
+    "message": "do $END$",
+    "placeholders": {
+      "end": {
+        "content": "$1"
+      }
+    }
+  },
+  "answerClear": {
+    "message": "Do $DAY$ nema najavljenih prekida",
+    "placeholders": {
+      "day": {
+        "content": "$1"
+      }
+    }
+  },
+  "answerNoMore": {
+    "message": "Do $DAY$ više nema najavljenih prekida",
+    "placeholders": {
+      "day": {
+        "content": "$1"
+      }
+    }
+  },
+  "answerClearToday": {
+    "message": "Danas nema najavljenih prekida"
+  },
+  "answerNoMoreToday": {
+    "message": "Danas više nema najavljenih prekida"
+  },
+  "messageEnded": {
+    "message": "Današnji prekid trebao je završiti u $END$.",
+    "placeholders": {
+      "end": {
+        "content": "$1"
+      }
+    }
+  },
+  "weekdaysOn": {
+    "message": "u nedjelju|u ponedjeljak|u utorak|u srijedu|u četvrtak|u petak|u subotu"
+  },
+  "weekdaysUntil": {
+    "message": "nedjelje|ponedjeljka|utorka|srijede|četvrtka|petka|subote"
+  },
+  "reasonPlanned": {
+    "message": "Planirani radovi."
+  },
+  "reasonUnplanned": {
+    "message": "Kvar."
+  },
+  "otherStreetsClear": {
+    "message": "$STREETS$: nema prekida.",
+    "placeholders": {
+      "streets": {
+        "content": "$1"
+      }
+    }
+  },
+  "messageAddStreet": {
+    "message": "Dodajte svoju ulicu ili mjesto pa će ovdje pisati kad ostaje bez struje."
+  },
+  "labelAllOutages": {
+    "message": "Svi prekidi: $STATION$",
+    "placeholders": {
+      "station": {
+        "content": "$1"
+      }
+    }
+  },
+  "messageLoading": {
+    "message": "Učitavam podatke s hep.hr."
   }
 }

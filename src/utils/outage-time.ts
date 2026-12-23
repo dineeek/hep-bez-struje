@@ -21,5 +21,5 @@ export function readTimeRange(time: string): ITimeRange | undefined {
 export function formatTimeRange(time: string): string {
   const range = readTimeRange(time);
 
-  return range ? `${range.start} – ${range.end}` : time;
+  return range ? `${range.start}–${range.end}` : time;
 }

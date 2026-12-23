@@ -21,7 +21,7 @@ test('options saves a station, several streets and both switches', async ({
   await expect(options.locator('#notify')).toBeDisabled();
   await options.locator('#distributionArea').selectOption('vinkovci');
   await options.locator('#powerStation').selectOption({ label: 'Vukovar' });
-  await options.locator('#userStreet').fill(' ilica ,, savska; ');
+  await options.locator('#userStreet').fill(' ilica ,\n\n savska; ');
   await options.locator('#futureSearch').check();
   await options.locator('#notify').click();
   await expect(options.locator('#notify')).toBeChecked();
@@ -42,7 +42,7 @@ test('options saves a station, several streets and both switches', async ({
 
   await expect(options.locator('#distributionArea')).toHaveValue('vinkovci');
   await expect(options.locator('#powerStation')).toHaveValue('179');
-  await expect(options.locator('#userStreet')).toHaveValue('ilica, savska');
+  await expect(options.locator('#userStreet')).toHaveValue('ilica\nsavska');
   await expect(options.locator('#futureSearch')).toBeChecked();
   await expect(options.locator('#notify')).toBeChecked();
 });
