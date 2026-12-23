@@ -19,6 +19,9 @@ const NOTIFICATIONS: chrome.permissions.Permissions = {
 };
 const SAVED_STATUS_MS = 3000;
 
+const toStreetLines = (street: string): string =>
+  parseUserStreets(street).join('\n');
+
 const Options = () => {
   const [preferences, setPreferences] = useState<IUserPreferences>({
     distributionArea: '',
@@ -72,7 +75,10 @@ const Options = () => {
 
     try {
       await saveUserPreferences(savedPreferences);
-      setPreferences(savedPreferences);
+      setPreferences({
+        ...savedPreferences,
+        street: toStreetLines(savedPreferences.street)
+      });
       setStatus('messageOptionsSaved');
     } catch {
       setStatus('messageSaveError');
@@ -92,7 +98,11 @@ const Options = () => {
           storedPreferences.notify &&
           (await chrome.permissions.contains(NOTIFICATIONS));
 
-        setPreferences({ ...storedPreferences, notify: canNotify });
+        setPreferences({
+          ...storedPreferences,
+          street: toStreetLines(storedPreferences.street),
+          notify: canNotify
+        });
       } catch {
         setStatus('messageLoadError');
       }
@@ -156,10 +166,10 @@ const Options = () => {
 
       <div className="field">
         <label htmlFor="userStreet">{localize('labelMyStreet')}</label>
-        <input
+        <textarea
           id="userStreet"
           className="input"
-          type="text"
+          rows={4}
           autoComplete="off"
           aria-describedby="userStreetHint"
           placeholder={localize('placeholderMyStreet')}

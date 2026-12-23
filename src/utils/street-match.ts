@@ -11,16 +11,21 @@ export function parseUserStreets(userStreet: string): string[] {
     .filter(Boolean);
 }
 
+export function getCheckedStreets(userStreet: string): string[] {
+  return parseUserStreets(userStreet).filter(
+    street => toStreetName(street).length >= MIN_STREET_LENGTH
+  );
+}
+
 export function isUserStreet(
   outageStreet: string,
   userStreet: string
 ): boolean {
   const outageWords = ` ${toWords(outageStreet)} `;
 
-  return parseUserStreets(userStreet)
-    .map(street => toWords(street).replace(/( \d\w*)+$/, ''))
-    .filter(street => street.length >= MIN_STREET_LENGTH)
-    .some(street => outageWords.includes(` ${street} `));
+  return getCheckedStreets(userStreet).some(street =>
+    outageWords.includes(` ${toStreetName(street)} `)
+  );
 }
 
 export function findUserMatch(
@@ -32,6 +37,10 @@ export function findUserMatch(
   }
 
   return isUserStreet(outage.place, userStreet) ? 'place' : undefined;
+}
+
+function toStreetName(street: string): string {
+  return toWords(street).replace(/( \d\w*)+$/, '');
 }
 
 function toWords(text: string): string {

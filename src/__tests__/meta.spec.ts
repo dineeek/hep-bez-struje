@@ -32,9 +32,7 @@ describe('meta', () => {
   });
 
   it('should label a station with its area', () => {
-    expect(getStationLabel('varazdin', '108')).toBe(
-      'Elektra Varaždin · Ivanec'
-    );
+    expect(getStationLabel('varazdin', '108')).toBe('Elektra Varaždin, Ivanec');
   });
 
   it('should label a station once when it carries the area name', () => {

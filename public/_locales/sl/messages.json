@@ -18,10 +18,10 @@
     "message": "Moje ulice ali kraji"
   },
   "placeholderMyStreet": {
-    "message": "npr. Vukovarska, Sesvete"
+    "message": "npr. Vukovarska\nSesvete"
   },
   "hintMyStreet": {
-    "message": "Neobvezno. Več ulic ali krajev ločite z vejico."
+    "message": "Neobvezno. Vsako ulico ali kraj vpišite v novo vrstico."
   },
   "labelFutureSearch": {
     "message": "Prikaži tudi naslednje tri dni"
@@ -87,31 +87,85 @@
   "linkHepPage": {
     "message": "Odpri na hep.hr"
   },
-  "tagUserStreet": {
-    "message": "Vaša ulica"
-  },
-  "tagUserPlace": {
-    "message": "Vaš kraj"
-  },
-  "tagUnplanned": {
-    "message": "Okvara"
-  },
-  "labelPlace": {
-    "message": "Kraj: "
-  },
-  "labelStreet": {
-    "message": "Ulica: "
-  },
-  "labelNote": {
-    "message": "Opomba: "
-  },
-  "labelTime": {
-    "message": "Predvideno trajanje: "
-  },
   "notificationTitle": {
     "message": "Izpad elektrike v vaši ulici"
   },
   "notificationTitlePlace": {
     "message": "Izpad elektrike v vašem kraju"
+  },
+  "answerOutage": {
+    "message": "$DAY$ brez elektrike",
+    "placeholders": {
+      "day": {
+        "content": "$1"
+      }
+    }
+  },
+  "answerRunning": {
+    "message": "Zdaj brez elektrike"
+  },
+  "timeFromTo": {
+    "message": "od $START$ do $END$",
+    "placeholders": {
+      "start": {
+        "content": "$1"
+      },
+      "end": {
+        "content": "$2"
+      }
+    }
+  },
+  "timeUntil": {
+    "message": "do $END$",
+    "placeholders": {
+      "end": {
+        "content": "$1"
+      }
+    }
+  },
+  "answerClear": {
+    "message": "Do $DAY$ ni napovedanih izpadov elektrike",
+    "placeholders": {
+      "day": {
+        "content": "$1"
+      }
+    }
+  },
+  "answerClearToday": {
+    "message": "Danes ni napovedanih izpadov elektrike"
+  },
+  "weekdaysOn": {
+    "message": "v nedeljo|v ponedeljek|v torek|v sredo|v četrtek|v petek|v soboto"
+  },
+  "weekdaysUntil": {
+    "message": "nedelje|ponedeljka|torka|srede|četrtka|petka|sobote"
+  },
+  "reasonPlanned": {
+    "message": "Načrtovana dela."
+  },
+  "reasonUnplanned": {
+    "message": "Okvara."
+  },
+  "otherStreetsClear": {
+    "message": "$STREETS$: ni izpadov elektrike.",
+    "placeholders": {
+      "streets": {
+        "content": "$1"
+      }
+    }
+  },
+  "messageAddStreet": {
+    "message": "Dodajte svojo ulico ali kraj in tukaj bo pisalo, kdaj bo brez elektrike."
+  },
+  "labelAllOutages": {
+    "message": "Vsi izpadi: $STATION$",
+    "placeholders": {
+      "station": {
+        "content": "$1"
+      }
+    }
+  },
+  "messageLoading": {
+    "message": "Nalagam podatke s hep.hr."
   }
 }

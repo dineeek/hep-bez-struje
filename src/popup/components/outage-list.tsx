@@ -1,64 +1,57 @@
 import { IOutageCache } from '../../models';
-import {
-  formatDayHeading,
-  getSearchDates,
-  groupOutagesByDay,
-  localize
-} from '../../utils';
+import { formatDayHeading, IOutageDay, localize } from '../../utils';
 import { OutageRow } from './outage-row';
 
 export interface OutageListProps {
   cache: IOutageCache;
+  days: IOutageDay[];
   userStreet: string;
+  stationLabel: string;
   locale: string;
 }
 
-export const OutageList = ({ cache, userStreet, locale }: OutageListProps) => {
-  if (cache.outages.length === 0) {
-    return <p className="empty-state">{localize('messageNoNotifications')}</p>;
-  }
+export const OutageList = ({
+  cache,
+  days,
+  userStreet,
+  stationLabel,
+  locale
+}: OutageListProps) => (
+  <section className="all-outages">
+    <h2>{localize('labelAllOutages', stationLabel)}</h2>
 
-  const days = groupOutagesByDay(
-    cache.outages,
-    getSearchDates(cache.futureSearch, cache.today),
-    userStreet
-  );
+    {cache.outages.length === 0 && (
+      <p className="day-none">{localize('messageNoNotifications')}</p>
+    )}
 
-  return (
-    <>
-      {days.map(day => {
-        const headingId = `day-${day.date}`;
-        const hasOutages = day.outages.length > 0;
+    {cache.outages.length > 0 &&
+      days.map(day => {
+        const heading = formatDayHeading(day.date, cache.today, locale);
 
         return (
-          <section
-            key={day.date}
-            className={hasOutages ? 'day' : 'day is-empty'}
-            aria-labelledby={headingId}
-          >
-            <div className="day-band">
-              <h2 id={headingId} className="day-title">
-                {formatDayHeading(day.date, cache.today, locale)}
-              </h2>
-              {!hasOutages && (
-                <p className="day-none">{localize('messageNoOutagesOnDay')}</p>
-              )}
-            </div>
+          <section key={day.date} className="day">
+            {day.outages.length === 0 && (
+              <h3>
+                {heading}: {localize('messageNoOutagesOnDay')}
+              </h3>
+            )}
 
-            {hasOutages && (
-              <ul className="outage-list">
-                {day.outages.map((dayOutage, index) => (
-                  <OutageRow
-                    key={`${day.date}-${index}`}
-                    outage={dayOutage.outage}
-                    userMatch={dayOutage.userMatch}
-                  />
-                ))}
-              </ul>
+            {day.outages.length > 0 && (
+              <>
+                <h3>{heading}</h3>
+                <ul>
+                  {day.outages.map(({ outage }, index) => (
+                    <OutageRow
+                      key={index}
+                      outage={outage}
+                      userStreet={userStreet}
+                    />
+                  ))}
+                </ul>
+              </>
             )}
           </section>
         );
       })}
-    </>
-  );
-};
+  </section>
+);

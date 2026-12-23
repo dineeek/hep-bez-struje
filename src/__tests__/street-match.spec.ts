@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   findUserMatch,
+  getCheckedStreets,
   isUserStreet,
   parseUserStreets
 } from '../utils/street-match';
@@ -51,6 +52,13 @@ describe('street-match', () => {
   it('should not match a term shorter than three letters', () => {
     expect(isUserStreet(SESVETE_STREETS, 'a')).toBe(false);
     expect(isUserStreet(SESVETE_STREETS, 'A, 40')).toBe(false);
+  });
+
+  it('should not count a term that is too short to match as checked', () => {
+    expect(getCheckedStreets('Ilica, Iž, Savska 12')).toEqual([
+      'Ilica',
+      'Savska 12'
+    ]);
   });
 
   it('should not match when either side is empty', () => {

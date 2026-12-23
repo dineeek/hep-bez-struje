@@ -1,4 +1,5 @@
 export * from './badge';
+export * from './day-phrase';
 export * from './fetch-outages';
 export * from './fetchWithRetry';
 export * from './format-date';
@@ -14,3 +15,4 @@ export * from './parse-outages';
 export * from './preferences';
 export * from './refresh-outages';
 export * from './street-match';
+export * from './street-text';

@@ -16,10 +16,10 @@ describe('format-date', () => {
 
   it('should name today and tomorrow in a day heading', () => {
     expect(formatDayHeading('2026-11-26', '2026-11-26', 'en')).toBe(
-      'Today · Thursday, November 26'
+      'Today, Thursday, November 26'
     );
     expect(formatDayHeading('2026-11-27', '2026-11-26', 'hr')).toBe(
-      'Sutra · petak, 27. studenoga'
+      'Sutra, petak, 27. studenoga'
     );
   });
 

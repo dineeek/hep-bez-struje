@@ -18,10 +18,10 @@
     "message": "My streets or towns"
   },
   "placeholderMyStreet": {
-    "message": "e.g. Vukovarska, Sesvete"
+    "message": "e.g. Vukovarska\nSesvete"
   },
   "hintMyStreet": {
-    "message": "Optional. Separate multiple streets or towns with commas."
+    "message": "Optional. Put each street or town on its own line."
   },
   "labelFutureSearch": {
     "message": "Also show the next three days"
@@ -87,31 +87,85 @@
   "linkHepPage": {
     "message": "Open on hep.hr"
   },
-  "tagUserStreet": {
-    "message": "Your street"
-  },
-  "tagUserPlace": {
-    "message": "Your town"
-  },
-  "tagUnplanned": {
-    "message": "Unplanned"
-  },
-  "labelPlace": {
-    "message": "Location: "
-  },
-  "labelStreet": {
-    "message": "Street: "
-  },
-  "labelNote": {
-    "message": "Note: "
-  },
-  "labelTime": {
-    "message": "Expected duration: "
-  },
   "notificationTitle": {
     "message": "Power outage on your street"
   },
   "notificationTitlePlace": {
     "message": "Power outage in your town"
+  },
+  "answerOutage": {
+    "message": "No power $DAY$",
+    "placeholders": {
+      "day": {
+        "content": "$1"
+      }
+    }
+  },
+  "answerRunning": {
+    "message": "No power right now"
+  },
+  "timeFromTo": {
+    "message": "from $START$ to $END$",
+    "placeholders": {
+      "start": {
+        "content": "$1"
+      },
+      "end": {
+        "content": "$2"
+      }
+    }
+  },
+  "timeUntil": {
+    "message": "until $END$",
+    "placeholders": {
+      "end": {
+        "content": "$1"
+      }
+    }
+  },
+  "answerClear": {
+    "message": "No outages announced through $DAY$",
+    "placeholders": {
+      "day": {
+        "content": "$1"
+      }
+    }
+  },
+  "answerClearToday": {
+    "message": "No outages announced for today"
+  },
+  "weekdaysOn": {
+    "message": "on Sunday|on Monday|on Tuesday|on Wednesday|on Thursday|on Friday|on Saturday"
+  },
+  "weekdaysUntil": {
+    "message": "Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday"
+  },
+  "reasonPlanned": {
+    "message": "Planned works."
+  },
+  "reasonUnplanned": {
+    "message": "Unplanned outage."
+  },
+  "otherStreetsClear": {
+    "message": "$STREETS$: no outages.",
+    "placeholders": {
+      "streets": {
+        "content": "$1"
+      }
+    }
+  },
+  "messageAddStreet": {
+    "message": "Add your street or town to see when it will lose power."
+  },
+  "labelAllOutages": {
+    "message": "All outages: $STATION$",
+    "placeholders": {
+      "station": {
+        "content": "$1"
+      }
+    }
+  },
+  "messageLoading": {
+    "message": "Loading data from hep.hr."
   }
 }

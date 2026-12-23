@@ -6,16 +6,20 @@ import { expect, test } from './fixtures.ts';
 const readMessage = (page: Page, key: string): Promise<string> =>
   page.evaluate(messageKey => chrome.i18n.getMessage(messageKey), key);
 
-const savePreferences = (serviceWorker: Worker, futureSearch: boolean) =>
+const savePreferences = (
+  serviceWorker: Worker,
+  futureSearch: boolean,
+  userStreet = 'ozaljska'
+) =>
   serviceWorker.evaluate(
-    hep_future_search =>
+    ([hep_future_search, hep_user_street]) =>
       chrome.storage.sync.set({
         hep_distribution_area: 'zagreb',
         hep_power_station: 'ZG',
-        hep_user_street: 'ozaljska',
+        hep_user_street,
         hep_future_search
       }),
-    futureSearch
+    [futureSearch, userStreet] as const
   );
 
 const waitForBadge = (serviceWorker: Worker, text: string) =>
@@ -47,7 +51,7 @@ test('popup sends a user without a station to the settings', async ({
   expect(optionsPage.url()).toContain('chrome://extensions');
 });
 
-test('popup lists each searched day by start time and marks the user street', async ({
+test('popup answers for the saved street and lists each day by start time', async ({
   serviceWorker,
   openExtensionPage
 }) => {
@@ -57,18 +61,28 @@ test('popup lists each searched day by start time and marks the user street', as
   const tomorrow = days.nth(1);
   const userStreetOutage = tomorrow.locator('.outage.is-user-outage');
 
+  await expect(popup.getByRole('heading', { level: 1 })).toContainText(
+    await popup.evaluate(() =>
+      chrome.i18n.getMessage('timeFromTo', ['09:00', '10:00'])
+    )
+  );
+  await expect(popup.locator('.answer-street')).toHaveText(
+    'Ozaljska 1–24, obje strane (Sesvete)'
+  );
+  await expect(popup.locator('.answer-detail')).toHaveText(
+    await readMessage(popup, 'reasonPlanned')
+  );
   await expect(days).toHaveCount(4);
-  await expect(tomorrow.locator('.outage-time > span:first-child')).toHaveText([
-    /08:00 – 13:00$/,
-    /09:00 – 10:00$/,
-    /09:00 – 13:00$/,
-    /09:00 – 14:00$/
+  await expect(tomorrow.locator('.outage-time')).toHaveText([
+    '08:00–13:00',
+    '09:00–10:00',
+    '09:00–13:00',
+    '09:00–14:00'
   ]);
   await expect(userStreetOutage).toHaveCount(1);
-  await expect(userStreetOutage).toContainText('09:00 – 10:00');
-  await expect(userStreetOutage).toContainText('SESVETE');
-  await expect(userStreetOutage.locator('.flag')).toHaveText(
-    await readMessage(popup, 'tagUserStreet')
+  await expect(userStreetOutage).toContainText('Sesvete: Bjelovarska');
+  await expect(userStreetOutage.locator('mark')).toHaveText(
+    'Ozaljska 1–24, obje strane'
   );
   await expect(days.nth(0)).toContainText(
     await readMessage(popup, 'messageNoOutagesOnDay')
@@ -85,22 +99,78 @@ test('popup marks an outage in a saved place', async ({
   serviceWorker,
   openExtensionPage
 }) => {
-  await serviceWorker.evaluate(() =>
-    chrome.storage.sync.set({
-      hep_distribution_area: 'zagreb',
-      hep_power_station: 'ZG',
-      hep_user_street: 'sesvete',
-      hep_future_search: true
-    })
-  );
+  await savePreferences(serviceWorker, true, 'sesvete');
   const popup = await openExtensionPage('popup.html');
   const userOutage = popup.locator('.outage.is-user-outage');
 
-  await expect(userOutage).toHaveCount(1);
-  await expect(userOutage).toContainText('SESVETE');
-  await expect(userOutage.locator('.flag')).toHaveText(
-    await readMessage(popup, 'tagUserPlace')
+  await expect(popup.locator('.answer-street')).toHaveText(
+    'Sesvete: Bjelovarska, Bribirska, Karlovačka, Modruška, Ninska, Ozaljska, Trg Dragutina Domjanića'
   );
+  await expect(userOutage).toHaveCount(1);
+  await expect(userOutage.locator('mark')).toHaveText('Sesvete');
+});
+
+test('popup answers with the note when HEP names no street', async ({
+  serviceWorker,
+  hepServer,
+  openExtensionPage
+}) => {
+  hepServer.serve({ 1: 'pula-121' });
+  await savePreferences(serviceWorker, true, 'Marčana');
+  const popup = await openExtensionPage('popup.html');
+
+  await expect(popup.locator('.answer-street')).toHaveText('Marčana');
+  await expect(popup.locator('.answer-detail')).toHaveText(
+    `${await readMessage(popup, 'reasonUnplanned')} Dio naselja Marčana oko broja 565 i 574.`
+  );
+  await expect(popup.locator('.outage.is-user-outage')).toContainText(
+    `Marčana. ${await readMessage(popup, 'reasonUnplanned')}`
+  );
+});
+
+test('popup names a settlement once when HEP repeats it', async ({
+  serviceWorker,
+  hepServer,
+  openExtensionPage
+}) => {
+  hepServer.serve({ 1: 'ivanec-108' });
+  await savePreferences(serviceWorker, true, 'Križanče');
+  const popup = await openExtensionPage('popup.html');
+  const userOutage = popup.locator('.outage.is-user-outage');
+
+  await expect(popup.locator('.answer-street')).toHaveText('Križanče 89');
+  await expect(userOutage.locator('mark')).toHaveText('Križanče 89');
+  await expect(userOutage).toContainText(
+    /^09:30–12:30Gornja Voća 46–48 parni,/
+  );
+});
+
+test('popup says when no saved street has an outage', async ({
+  serviceWorker,
+  openExtensionPage
+}) => {
+  await savePreferences(serviceWorker, true, 'Ilica, Iž');
+  const popup = await openExtensionPage('popup.html');
+
+  await expect(popup.locator('.answer-street')).toHaveText('Ilica');
+  await expect(popup.locator('.answer mark')).toHaveCount(0);
+  await expect(popup.locator('.outage')).toHaveCount(4);
+});
+
+test('popup asks for a street when none is saved', async ({
+  serviceWorker,
+  openExtensionPage
+}) => {
+  await savePreferences(serviceWorker, true, '');
+  const popup = await openExtensionPage('popup.html');
+
+  await expect(popup.getByRole('heading', { level: 1 })).toHaveText(
+    'Elektra Zagreb'
+  );
+  await expect(
+    popup.getByText(await readMessage(popup, 'messageAddStreet'))
+  ).toBeVisible();
+  await expect(popup.locator('.outage')).toHaveCount(4);
 });
 
 test('popup opens from the cache without asking HEP again', async ({
@@ -170,12 +240,12 @@ test('popup says when HEP lists no outages', async ({
   await expect(popup.locator('.day')).toHaveCount(0);
 });
 
-test('toolbar popup keeps the header and the day in view while scrolling', async ({
+test('toolbar popup opens on the answer and keeps the footer in view', async ({
   context,
   serviceWorker,
   hepServer
 }) => {
-  hepServer.serve({ 0: 'karlovac-KA', 1: 'zagreb-ZG' });
+  hepServer.serve({ 1: 'zagreb-ZG', 2: 'karlovac-KA' });
   await savePreferences(serviceWorker, true);
   const page = await context.newPage();
   await page.goto('about:blank');
@@ -183,23 +253,29 @@ test('toolbar popup keeps the header and the day in view while scrolling', async
   const session = await context.newCDPSession(page);
   const readInPopup = (expression: string) =>
     evaluateInTarget<string>(session, '/popup.html', expression);
+  const readLayout = async () =>
+    JSON.parse(
+      (await readInPopup(`JSON.stringify({
+        contentWidth: document.documentElement.clientWidth,
+        viewportHeight: innerHeight,
+        scrollY,
+        answer: document.querySelector('.answer h1').getBoundingClientRect(),
+        footer: document.querySelector('.popup-footer').getBoundingClientRect()
+      })`)) ?? '{}'
+    );
 
   await expect
     .poll(() => readInPopup(`String(document.querySelectorAll('.day').length)`))
     .toBe('4');
-  await readInPopup('window.scrollTo(0, 300)');
-  const layout = JSON.parse(
-    (await readInPopup(`JSON.stringify({
-      contentWidth: document.documentElement.clientWidth,
-      scrollY,
-      header: document.querySelector('.popup-header').getBoundingClientRect(),
-      dayBand: document.querySelector('.day-band').getBoundingClientRect()
-    })`)) ?? '{}'
-  );
+  const opened = await readLayout();
 
-  expect(layout.contentWidth).toBeGreaterThanOrEqual(400);
-  expect(layout.dayBand.width).toBe(layout.contentWidth);
-  expect(layout.scrollY).toBe(300);
-  expect(layout.header.top).toBe(0);
-  expect(layout.dayBand.top).toBe(layout.header.height);
+  expect(opened.contentWidth).toBe(400);
+  expect(opened.answer.top).toBe(20);
+  expect(opened.footer.bottom).toBe(opened.viewportHeight);
+
+  await readInPopup('window.scrollTo(0, 60)');
+  const scrolled = await readLayout();
+
+  expect(scrolled.scrollY).toBe(60);
+  expect(scrolled.footer.bottom).toBe(scrolled.viewportHeight);
 });

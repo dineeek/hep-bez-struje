@@ -18,6 +18,20 @@ export function hasOutageEnded(
   return !!range && range.start < range.end && range.end <= getHepTime(now);
 }
 
+export function isOutageRunning(
+  outage: IOutage,
+  now: Date = new Date()
+): boolean {
+  const range = readTimeRange(outage.time);
+
+  return (
+    !!range &&
+    outage.date === getHepToday(now) &&
+    range.start <= getHepTime(now) &&
+    !hasOutageEnded(outage, now)
+  );
+}
+
 export function getUserOutages(
   outages: IOutage[],
   userStreet: string,

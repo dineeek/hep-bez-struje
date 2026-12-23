@@ -14,14 +14,30 @@ export function formatDayHeading(
   today: string,
   locale: string
 ): string {
-  const daysAhead = Math.round((Date.parse(date) - Date.parse(today)) / DAY_MS);
+  const relativeDay = formatRelativeDay(countDaysAhead(date, today), locale);
   const day = formatOutageDay(date, locale);
-  const heading =
-    daysAhead === 0 || daysAhead === 1
-      ? `${new Intl.RelativeTimeFormat(locale, { numeric: 'auto' }).format(daysAhead, 'day')} · ${day}`
-      : day;
 
-  return heading.charAt(0).toLocaleUpperCase(locale) + heading.slice(1);
+  return capitalize(relativeDay ? `${relativeDay}, ${day}` : day, locale);
+}
+
+export function countDaysAhead(date: string, today: string): number {
+  return Math.round((Date.parse(date) - Date.parse(today)) / DAY_MS);
+}
+
+export function formatRelativeDay(
+  daysAhead: number,
+  locale: string
+): string | undefined {
+  return daysAhead === 0 || daysAhead === 1
+    ? new Intl.RelativeTimeFormat(locale, { numeric: 'auto' }).format(
+        daysAhead,
+        'day'
+      )
+    : undefined;
+}
+
+export function capitalize(text: string, locale: string): string {
+  return text.charAt(0).toLocaleUpperCase(locale) + text.slice(1);
 }
 
 export function formatClockTime(timestamp: number, locale: string): string {

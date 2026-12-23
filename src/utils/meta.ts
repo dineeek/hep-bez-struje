@@ -33,5 +33,5 @@ export function getStationLabel(
     getPowerStationName(distributionArea, powerStation)
   ];
 
-  return [...new Set(names)].filter(Boolean).join(' · ');
+  return [...new Set(names)].filter(Boolean).join(', ');
 }
