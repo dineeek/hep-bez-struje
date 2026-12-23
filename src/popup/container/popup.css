@@ -7,7 +7,7 @@
 }
 
 body {
-  width: 400px;
+  min-width: 400px;
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-family);

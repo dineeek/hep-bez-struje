@@ -306,7 +306,8 @@ test('toolbar popup opens on the answer and keeps the footer in view', async ({
     .toBe('4');
   const opened = await readLayout();
 
-  expect(opened.contentWidth).toBe(400);
+  expect(opened.contentWidth).toBeGreaterThanOrEqual(400);
+  expect(opened.footer.width).toBe(opened.contentWidth);
   expect(opened.answer.top).toBe(20);
   expect(opened.footer.bottom).toBe(opened.viewportHeight);
 
