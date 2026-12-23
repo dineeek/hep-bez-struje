@@ -9,7 +9,8 @@ export interface IStreetEntry {
 const BULLET = /(?:^|\s+)-\s+(?=\p{Lu})/u;
 const ENTRY_SEPARATOR = /[,;]\s*(?=\p{L}{2,}|\p{L}\.)/u;
 const SETTLEMENT = /^([^\d:]+):\s*(?=\p{L})/u;
-const NAME_AND_NUMBERS = /^(\D+?)\s+((?:(?:k?br\.\s*)?\d|sve$|bb$|BB$).*)$/u;
+const NAME_AND_NUMBERS =
+  /^(\D+?)(?:\s*(?=(?:k?br\.\s*)?\d)|\s+(?=(?:sve|bb|BB)$))(.+)$/u;
 const CAPITALIZED_WORD = /\p{Lu}\p{L}{2,}/u;
 const ROMAN_NUMERAL = /^[IVX]+\.?$/;
 const COMMON_WORDS = new Set(

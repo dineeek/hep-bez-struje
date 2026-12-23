@@ -40,7 +40,7 @@ export function findUserMatch(
 }
 
 function toStreetName(street: string): string {
-  return toWords(street).replace(/( \d\w*)+$/, '');
+  return toWords(street).replace(/ \d\w*( \d\w*| [a-z])*$/, '');
 }
 
 function toWords(text: string): string {

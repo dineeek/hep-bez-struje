@@ -33,6 +33,15 @@ describe('readStreetEntries', () => {
     ]);
   });
 
+  it('should read a street with its first number glued to the name', () => {
+    expect(readStreetEntries('GOJKOVAC2,2/A, 6-8 par, 29/a')).toEqual([
+      { name: 'Gojkovac', numbers: '2,2/A, 6–8 parni, 29/a' }
+    ]);
+    expect(readStreetEntries('ULICA KAMENAR br.3')).toEqual([
+      { name: 'Ulica Kamenar', numbers: 'br.3' }
+    ]);
+  });
+
   it('should read a bullet list that uses the same dash for ranges', () => {
     expect(
       readStreetEntries(
@@ -62,7 +71,7 @@ describe('readStreetEntries', () => {
       { name: 'Put Pašika', numbers: '5: E,N,G' }
     ]);
     expect(readStreetEntries('NASELJE VALDARKE OD BROJA:44 DO 48')).toEqual([
-      { name: 'Naselje Valdarke od Broja:44 do 48', numbers: '' }
+      { name: 'Naselje Valdarke od Broja:', numbers: '44 DO 48' }
     ]);
   });
 
