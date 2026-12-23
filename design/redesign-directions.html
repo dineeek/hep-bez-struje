@@ -1,0 +1,1626 @@
+<!doctype html>
+<!-- Prototype. Real HEP outages for Elektra Zagreb with shifted dates. "Kvar" on Strohalov prilaz is added. -->
+<html lang="hr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>HEP - bez struje: redesign directions</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..800&family=Sofia+Sans+Semi+Condensed:wght@1..1000&display=swap"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        padding: 32px;
+        background: #a3a3a0;
+        color: #111;
+        font:
+          15px/1.45 -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+      }
+
+      .direction {
+        margin-bottom: 56px;
+      }
+
+      .direction > h2 {
+        font-size: 24px;
+        line-height: 1.2;
+      }
+
+      .direction > p {
+        max-width: 760px;
+        margin: 4px 0 18px;
+      }
+
+      .shots {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        align-items: flex-start;
+      }
+
+      figcaption {
+        margin-bottom: 6px;
+        font-size: 13px;
+      }
+
+      .popup {
+        width: 400px;
+        max-height: 600px;
+        overflow-y: auto;
+      }
+
+      .settings {
+        width: 400px;
+        padding: 20px;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+      }
+
+      ul {
+        list-style: none;
+      }
+
+      .text-action {
+        border: 0;
+        background: none;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        cursor: pointer;
+      }
+
+      a {
+        color: inherit;
+        text-underline-offset: 3px;
+      }
+
+      :focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+      }
+
+      .icons {
+        width: 260px;
+      }
+
+      .toolbar {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+        height: 44px;
+        padding: 0 14px;
+      }
+
+      .toolbar.on-light {
+        background: #f1f3f4;
+      }
+
+      .toolbar.on-dark {
+        background: #3c3c3c;
+      }
+
+      .with-badge {
+        position: relative;
+        display: inline-flex;
+      }
+
+      .with-badge b {
+        position: absolute;
+        right: -9px;
+        bottom: -6px;
+        min-width: 13px;
+        border-radius: 3px;
+        padding: 0 3px;
+        font-size: 9px;
+        line-height: 12px;
+        text-align: center;
+      }
+
+      .icon-large {
+        display: flex;
+        gap: 20px;
+        align-items: flex-end;
+        padding: 18px 14px;
+        background: #fff;
+      }
+
+      .a {
+        --bg: #fff;
+        --ink: #1d1d1b;
+        --soft: #5d5d59;
+        --rule: #d8d8d4;
+        --mark: #ffe04a;
+        --mark-ink: #1d1d1b;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: 'Libre Franklin', sans-serif;
+        font-size: 14px;
+        line-height: 1.45;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .a.dark {
+        --bg: #1f1f1e;
+        --ink: #f1f1ee;
+        --soft: #aeaea8;
+        --rule: #3c3c3a;
+      }
+
+      .a mark {
+        padding: 0.06em 0.14em;
+        background: var(--mark);
+        color: var(--mark-ink);
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
+      }
+
+      .a .answer {
+        padding: 20px 20px 18px;
+      }
+
+      .a .answer h1 {
+        font-size: 27px;
+        font-weight: 700;
+        line-height: 1.22;
+        letter-spacing: -0.012em;
+        text-wrap: balance;
+      }
+
+      .a .answer mark {
+        margin-left: -0.14em;
+        white-space: nowrap;
+      }
+
+      .a .answer p {
+        margin-top: 10px;
+        font-size: 16px;
+      }
+
+      .a .answer p + p {
+        margin-top: 2px;
+        color: var(--soft);
+        font-size: 14.5px;
+      }
+
+      .a .rest {
+        margin: 0 20px;
+        border-top: 1px solid var(--rule);
+        padding: 14px 0 4px;
+      }
+
+      .a .rest h2 {
+        font-size: 14.5px;
+        font-weight: 700;
+      }
+
+      .a .rest h3 {
+        margin-top: 12px;
+        color: var(--soft);
+        font-size: 14.5px;
+        font-weight: 400;
+      }
+
+      .a .rest li {
+        display: grid;
+        grid-template-columns: 98px 1fr;
+        margin-top: 5px;
+      }
+
+      .a .numbers {
+        color: var(--soft);
+      }
+
+      .a mark .numbers {
+        color: inherit;
+      }
+
+      .a .foot {
+        display: flex;
+        gap: 14px;
+        padding: 14px 20px 16px;
+        color: var(--soft);
+      }
+
+      .a .foot > :first-child {
+        margin-right: auto;
+      }
+
+      .b {
+        --bg: #fff;
+        --ink: #17202a;
+        --soft: #5a636c;
+        --grid: #e2e5e8;
+        --picked: #f0f2f4;
+        --other: #b3bac1;
+        --mine: #c8420a;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: 'Sofia Sans Semi Condensed', sans-serif;
+        font-size: 16px;
+        line-height: 1.35;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .b.dark {
+        --bg: #1c1c1c;
+        --ink: #f2f2f2;
+        --soft: #a9a9a9;
+        --grid: #383838;
+        --picked: #2a2a2a;
+        --other: #6b6b6b;
+        --mine: #ff7a3d;
+      }
+
+      .b .top {
+        display: flex;
+        gap: 14px;
+        padding: 12px 16px 0;
+        color: var(--soft);
+        font-size: 15px;
+      }
+
+      .b .top > :first-child {
+        margin-right: auto;
+      }
+
+      .b .answer {
+        padding: 10px 16px 14px;
+      }
+
+      .b .answer h1 {
+        font-size: 23px;
+        font-weight: 750;
+        line-height: 1.2;
+      }
+
+      .b .answer p {
+        margin-top: 2px;
+        color: var(--soft);
+      }
+
+      .b .hours,
+      .b .day {
+        display: grid;
+        grid-template-columns: 70px 1fr;
+        width: 100%;
+        padding: 0 22px 0 16px;
+      }
+
+      .b .hours div {
+        position: relative;
+        height: 18px;
+        color: var(--soft);
+        font-size: 13px;
+        line-height: 16px;
+      }
+
+      .b .hours div span {
+        position: absolute;
+        transform: translateX(-50%);
+      }
+
+      .b .day {
+        align-items: center;
+        min-height: 40px;
+        border: 0;
+        background: none;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .b .day:hover,
+      .b .day[aria-pressed='true'] {
+        background: var(--picked);
+      }
+
+      .b .day[aria-pressed='true'] .day-name {
+        font-weight: 750;
+      }
+
+      .b .track {
+        position: relative;
+        align-self: stretch;
+        border-right: 1px solid var(--grid);
+        background: repeating-linear-gradient(
+          to right,
+          var(--grid) 0 1px,
+          transparent 1px 25%
+        );
+      }
+
+      .b .bar {
+        position: absolute;
+        height: 5px;
+        background: var(--other);
+      }
+
+      .b .bar.mine {
+        height: 14px;
+        background: var(--mine);
+      }
+
+      .b .now {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: var(--ink);
+      }
+
+      .b .list {
+        padding: 14px 16px 4px;
+      }
+
+      .b .list h2 {
+        font-size: 16px;
+        font-weight: 750;
+      }
+
+      .b .list li {
+        margin-top: 9px;
+      }
+
+      .b .list .time {
+        font-weight: 650;
+      }
+
+      .b .list li.mine .time,
+      .b .list .hit {
+        color: var(--mine);
+        font-weight: 750;
+      }
+
+      .b .numbers {
+        color: var(--soft);
+      }
+
+      .b .hit .numbers {
+        color: inherit;
+      }
+
+      .b .foot {
+        padding: 10px 16px 14px;
+        color: var(--soft);
+        font-size: 15px;
+      }
+
+      .c {
+        --bg: #fff;
+        --ink: #26231f;
+        --soft: #69645c;
+        --rule: #dedbd5;
+        --lit: #ffd34d;
+        --out: #2b2823;
+        --frame: #a08c74;
+        background: var(--bg);
+        color: var(--ink);
+        font-family:
+          -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-size: 13.5px;
+        line-height: 1.45;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .c.dark {
+        --bg: #23211e;
+        --ink: #f4f1ea;
+        --soft: #b0aaa0;
+        --rule: #403c36;
+        --lit: #f5c63c;
+        --out: #0d0c0a;
+        --frame: #6f604e;
+      }
+
+      .c .answer {
+        padding: 18px 18px 16px;
+      }
+
+      .c .answer h1 {
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 1.25;
+        letter-spacing: -0.01em;
+        text-wrap: balance;
+      }
+
+      .c .answer .time {
+        white-space: nowrap;
+      }
+
+      .c .answer p {
+        margin-top: 3px;
+        color: var(--soft);
+      }
+
+      .c table {
+        width: calc(100% - 36px);
+        margin: 0 18px 18px;
+        border-collapse: separate;
+        border-spacing: 0;
+        table-layout: fixed;
+      }
+
+      .c thead th {
+        padding: 0 0 4px;
+        color: var(--soft);
+        font-size: 12px;
+        font-weight: 400;
+      }
+
+      .c thead th:first-child {
+        width: 86px;
+      }
+
+      .c tbody th {
+        padding: 11px 8px 0 0;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.3;
+        text-align: left;
+        vertical-align: top;
+        overflow-wrap: anywhere;
+      }
+
+      .c tbody td {
+        padding: 5px 0;
+        color: var(--ink);
+        font-size: 12.5px;
+        font-weight: 600;
+        line-height: 1.3;
+        text-align: center;
+        vertical-align: top;
+      }
+
+      .c .window {
+        display: block;
+        width: 42px;
+        height: 40px;
+        margin: 0 auto 3px;
+        border: 3px solid var(--frame);
+        background:
+          linear-gradient(var(--frame), var(--frame)) center / 2px 100% no-repeat,
+          linear-gradient(var(--frame), var(--frame)) 0 11px / 100% 2px no-repeat,
+          var(--lit);
+      }
+
+      .c .window.is-out {
+        background-color: var(--out);
+      }
+
+      .c details {
+        margin: 0 18px;
+        border-top: 1px solid var(--rule);
+        padding: 11px 0;
+      }
+
+      .c summary {
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .c details h3 {
+        margin-top: 12px;
+        font-size: 13.5px;
+        font-weight: 600;
+      }
+
+      .c details li {
+        display: grid;
+        grid-template-columns: 92px 1fr;
+        margin-top: 4px;
+      }
+
+      .c .numbers,
+      .c .none {
+        color: var(--soft);
+      }
+
+      .c .hit {
+        font-weight: 700;
+      }
+
+      .c .foot {
+        display: flex;
+        gap: 14px;
+        margin: 0 18px;
+        border-top: 1px solid var(--rule);
+        padding: 11px 0 14px;
+        color: var(--soft);
+      }
+
+      .c .foot > :first-child {
+        margin-right: auto;
+      }
+
+      .settings .label {
+        display: block;
+        font-weight: 700;
+      }
+
+      .settings select,
+      .settings input[type='text'],
+      .settings textarea {
+        width: 100%;
+        min-height: 34px;
+        border: 1px solid #85857f;
+        border-radius: 3px;
+        padding: 5px 8px;
+        background: var(--bg);
+        resize: none;
+      }
+
+      .settings .hint {
+        color: var(--soft);
+      }
+
+      .settings .check {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+
+      .settings .check input {
+        width: 16px;
+        height: 16px;
+        accent-color: var(--ink);
+      }
+
+      .settings .save {
+        margin-top: 8px;
+        border: 1px solid var(--ink);
+        border-radius: 3px;
+        padding: 6px 18px;
+        background: var(--ink);
+        color: var(--bg);
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .settings .field {
+        margin-bottom: 16px;
+      }
+
+      .a.settings .save {
+        border-color: #cfae00;
+        background: var(--mark);
+        color: var(--mark-ink);
+      }
+
+      .b.settings .field {
+        display: grid;
+        grid-template-columns: 90px 1fr;
+        gap: 4px 12px;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+
+      .b.settings .hint {
+        grid-column: 2;
+      }
+
+      .b.settings .indent {
+        margin-left: 102px;
+      }
+
+      .c.settings .streets li {
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--rule);
+        padding: 7px 0;
+      }
+
+      .c.settings .add {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      .c.settings .add button {
+        border: 1px solid #85857f;
+        border-radius: 3px;
+        padding: 0 14px;
+        background: none;
+        cursor: pointer;
+      }
+
+      .d {
+        --bg: #fff;
+        --ink: #1e2a2e;
+        --soft: #56646a;
+        --rule: #d9dedd;
+        --sky: #cbe1e4;
+        --far: #b2ced2;
+        --pavement: #e4dccd;
+        --wire: #4d5a5e;
+        --trim: #fff7e6;
+        --bar: #8a6a3a;
+        --lit: #ffdb57;
+        --dark-pane: #23272a;
+        --off: #8f9594;
+        --off-roof: #6b706f;
+        --off-trim: #b9bebc;
+        --roof: #a8472d;
+        --door: #5a3524;
+        --leaf: #5f8a5c;
+        --ochre: #d3943f;
+        --brick: #bf6446;
+        --sage: #6f9783;
+        --rose: #c9806f;
+        --slate: #66879a;
+        --tool: #e8641b;
+        --mark: #ffe04a;
+        background: var(--bg);
+        color: var(--ink);
+        font-family:
+          -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-size: 13.5px;
+        line-height: 1.45;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .d.dark {
+        --bg: #1d1f20;
+        --ink: #f3f1ea;
+        --soft: #abb3b5;
+        --rule: #393d3e;
+        --sky: #13222d;
+        --far: #1c303d;
+        --pavement: #2c2a26;
+        --wire: #6d7d85;
+        --trim: #c9b78f;
+        --bar: #7a5a28;
+        --lit: #ffd04a;
+        --dark-pane: #07090b;
+        --off: #2b3336;
+        --off-roof: #20272a;
+        --off-trim: #3b4447;
+        --roof: #6a2f20;
+        --door: #2b1a12;
+        --leaf: #2d4a38;
+        --ochre: #86602c;
+        --brick: #7a402d;
+        --sage: #456355;
+        --rose: #7d4f45;
+        --slate: #3e5767;
+      }
+
+      .d .scene {
+        background: var(--sky);
+      }
+
+      .d .answer {
+        padding: 18px 18px 0;
+      }
+
+      .d h1 {
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: -0.015em;
+      }
+
+      .d h1 span {
+        display: block;
+      }
+
+      .d .answer p {
+        margin-top: 5px;
+        font-size: 14px;
+      }
+
+      .d svg.street {
+        display: block;
+        width: 100%;
+      }
+
+      .d svg.street * {
+        transition: fill 90ms linear calc(var(--order, 0) * 45ms);
+      }
+
+      .d .far {
+        fill: var(--far);
+      }
+
+      .d .wire {
+        fill: none;
+        stroke: var(--wire);
+        stroke-width: 1.3;
+      }
+
+      .d .pole {
+        fill: var(--wire);
+      }
+
+      .d .leaf {
+        fill: var(--leaf);
+      }
+
+      .d .front {
+        fill: var(--front);
+      }
+
+      .d .roof {
+        fill: var(--roof);
+      }
+
+      .d .trim {
+        fill: var(--trim);
+      }
+
+      .d .pane {
+        fill: var(--lit);
+      }
+
+      .d .bar {
+        fill: var(--bar);
+      }
+
+      .d .door {
+        fill: var(--door);
+      }
+
+      .d .spark {
+        fill: var(--tool);
+      }
+
+      .d .works,
+      .d .fault {
+        visibility: hidden;
+      }
+
+      .d .works {
+        fill: none;
+        stroke: var(--tool);
+        stroke-width: 2.4;
+        stroke-linecap: round;
+      }
+
+      .d .is-out .front {
+        fill: color-mix(in srgb, var(--front) 16%, var(--off));
+      }
+
+      .d .is-out .roof {
+        fill: var(--off-roof);
+      }
+
+      .d .is-out .trim {
+        fill: var(--off-trim);
+      }
+
+      .d .is-out .pane,
+      .d .is-out .door {
+        fill: var(--dark-pane);
+      }
+
+      .d .is-out .bar {
+        fill: var(--off-trim);
+      }
+
+      .d .is-out.is-planned .works,
+      .d .is-out.is-fault .fault {
+        visibility: visible;
+      }
+
+      .d .is-out.is-fault .joined {
+        visibility: hidden;
+      }
+
+      .d .names {
+        display: flex;
+        justify-content: center;
+        padding: 7px 0 9px;
+        background: var(--pavement);
+        text-align: center;
+      }
+
+      .d .names li {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+      }
+
+      .d .names.is-dense li {
+        font-size: 12px;
+      }
+
+      .d .names span {
+        display: block;
+        font-size: 12.5px;
+        font-weight: 400;
+      }
+
+      .d .days {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        padding: 0 10px;
+      }
+
+      .d .days button {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        justify-content: center;
+        height: 42px;
+        border: 0;
+        border-top: 3px solid transparent;
+        background: none;
+        color: var(--soft);
+        cursor: pointer;
+      }
+
+      .d .days button:hover {
+        color: var(--ink);
+      }
+
+      .d .days [aria-pressed='true'] {
+        border-top-color: var(--ink);
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .d .days i {
+        width: 9px;
+        height: 12px;
+        border: 1.5px solid currentColor;
+        background: var(--dark-pane);
+      }
+
+      .d details,
+      .d .foot {
+        margin: 0 18px;
+        border-top: 1px solid var(--rule);
+        padding: 11px 0;
+      }
+
+      .d summary {
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .d details h3 {
+        margin-top: 12px;
+        font-size: 13.5px;
+        font-weight: 600;
+      }
+
+      .d details li {
+        display: grid;
+        grid-template-columns: 92px 1fr;
+        margin-top: 4px;
+      }
+
+      .d .numbers,
+      .d .none {
+        color: var(--soft);
+      }
+
+      .d mark,
+      .d mark .numbers {
+        background: var(--mark);
+        color: #1e2a2e;
+      }
+
+      .d .foot {
+        display: flex;
+        gap: 14px;
+        color: var(--soft);
+      }
+
+      .d .foot > :first-child {
+        margin-right: auto;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .d svg.street * {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="board"></main>
+
+    <script>
+      const STATION = 'Elektra Zagreb';
+      const NOW = 8.2;
+      const FIRST_HOUR = 6;
+      const HOURS_SHOWN = 12;
+
+      const DAYS = [
+        {
+          name: 'Danas',
+          long: 'Danas, srijeda 23. prosinca',
+          column: 'sri 23.',
+          outages: [
+            {
+              time: ['08:00', '09:00'],
+              streets: [['Ulica grada Vukovara', '236–238 parni']]
+            },
+            {
+              time: ['08:30', '10:00'],
+              streets: [['Strohalov prilaz', '2–6 parni']],
+              isFault: true
+            },
+            {
+              time: ['09:00', '10:00'],
+              streets: [
+                ['Antunovac', '2–24 parni, 1–21 neparni'],
+                ['Ibrišimovićeva', ''],
+                ['Kuniščak', '2–14 i 22–40 parni'],
+                ['Mandaličina', '11']
+              ]
+            }
+          ]
+        },
+        {
+          name: 'Sutra',
+          long: 'Sutra, četvrtak 24. prosinca',
+          column: 'čet 24.',
+          outages: [
+            {
+              time: ['08:00', '13:00'],
+              streets: [['Orešići', '9 do kraja, obje strane']]
+            },
+            {
+              time: ['09:00', '10:00'],
+              place: 'Sesvete',
+              streets: [
+                ['Bjelovarska', '2–32 parni, 3'],
+                ['Bribirska', '2–4 parni, 1–23 neparni'],
+                ['Karlovačka', '2–30 parni, 1–25 neparni'],
+                ['Modruška', '1–13 neparni'],
+                ['Ninska', '2–6 parni, 1–9 neparni, 9/A'],
+                ['Ozaljska', '1–24, obje strane'],
+                ['Trg Dragutina Domjanića', '4, 5/1']
+              ]
+            },
+            {
+              time: ['09:00', '13:00'],
+              streets: [
+                ['Koledovčina', '2/A–8 parni, 1/D'],
+                ['Slavonska avenija', '26/1']
+              ]
+            },
+            {
+              time: ['09:00', '14:00'],
+              streets: [['Ulica Mate Meršića', '1–8, obje strane']]
+            }
+          ]
+        },
+        {
+          name: 'Petak',
+          long: 'Petak, 25. prosinca',
+          column: 'pet 25.',
+          outages: []
+        },
+        {
+          name: 'Subota',
+          long: 'Subota, 26. prosinca',
+          column: 'sub 26.',
+          outages: [
+            {
+              time: ['09:00', '10:00'],
+              streets: [
+                ['Branovečina', '10–44 parni, 37–89 neparni'],
+                ['Lozica', '56–60 parni, 41'],
+                ['Novoselečki gaj', ''],
+                ['Zabunovec', '']
+              ]
+            }
+          ]
+        }
+      ];
+
+      const WITH_HIT = ['Ozaljska', 'Ilica', 'Savska'];
+      const ALL_CLEAR = ['Ilica', 'Savska'];
+
+      const isMine = (outage, saved) =>
+        outage.streets.some(([name]) => saved.includes(name));
+
+      const streets = (outage, saved, wrapHit) => {
+        const place = outage.place ? `${outage.place}: ` : '';
+        const items = outage.streets.map(([name, numbers]) => {
+          const text = numbers
+            ? `${name} <span class="numbers">${numbers}</span>`
+            : name;
+
+          return saved.includes(name) ? wrapHit(text) : text;
+        });
+
+        return `${place}${items.join(', ')}${outage.isFault ? '. Kvar.' : ''}`;
+      };
+
+      const range = ({ time }) => `${time[0]}–${time[1]}`;
+
+      const toHour = time => {
+        const [hours, minutes] = time.split(':').map(Number);
+
+        return hours + minutes / 60;
+      };
+
+      const toShortTime = time => time.replace(/^0/, '').replace(':00', '');
+
+      const toPercent = hour => ((hour - FIRST_HOUR) / HOURS_SHOWN) * 100;
+
+      const ACTIONS = `
+        <button class="text-action">Osvježi</button>
+        <button class="text-action">Postavke</button>`;
+
+      const popupA = (saved, theme) => {
+        const answer = saved.includes('Ozaljska')
+          ? `<h1>Sutra bez struje <mark>od 09:00 do 10:00</mark></h1>
+             <p>Ozaljska 1–24, obje strane</p>
+             <p>Planirani radovi. Ilica, Savska: nema prekida.</p>`
+          : `<h1>Do subote nema najavljenih prekida</h1>
+             <p>Ilica, Savska</p>`;
+        const days = DAYS.map(day => {
+          const rows = day.outages
+            .map(
+              outage =>
+                `<li><span>${range(outage)}</span><span>${streets(outage, saved, text => `<mark>${text}</mark>`)}</span></li>`
+            )
+            .join('');
+
+          return rows
+            ? `<h3>${day.long}</h3><ul>${rows}</ul>`
+            : `<h3>${day.long}: nema prekida</h3>`;
+        }).join('');
+
+        return `<div class="popup a ${theme}">
+          <div class="answer">${answer}</div>
+          <div class="rest"><h2>Svi prekidi, ${STATION}</h2>${days}</div>
+          <div class="foot"><span><a href="#">hep.hr</a> u 08:12</span>${ACTIONS}</div>
+        </div>`;
+      };
+
+      const packLanes = outages => {
+        const laneEnds = [];
+
+        return outages.map(outage => {
+          const start = toHour(outage.time[0]);
+          const free = laneEnds.findIndex(end => end <= start);
+          const lane = free < 0 ? laneEnds.length : free;
+
+          laneEnds[lane] = toHour(outage.time[1]);
+
+          return { outage, lane };
+        });
+      };
+
+      const track = (day, dayIndex, saved) => {
+        const mine = day.outages.filter(outage => isMine(outage, saved));
+        const others = packLanes(
+          day.outages.filter(outage => !isMine(outage, saved))
+        );
+        const laneCount = Math.max(0, ...others.map(({ lane }) => lane + 1));
+        const mineHeight = mine.length ? 18 : 0;
+        const height = mineHeight + laneCount * 7 - 2;
+        const bar = (outage, top, className) => {
+          const left = toPercent(toHour(outage.time[0]));
+          const width = toPercent(toHour(outage.time[1])) - left;
+
+          return `<i class="bar ${className}" style="left:${left}%;width:${width}%;top:calc(50% - ${height / 2 - top}px)"></i>`;
+        };
+
+        return `<span class="track">
+          ${dayIndex === 0 ? `<i class="now" style="left:${toPercent(NOW)}%"></i>` : ''}
+          ${mine.map(outage => bar(outage, 0, 'mine')).join('')}
+          ${others.map(({ outage, lane }) => bar(outage, mineHeight + lane * 7, '')).join('')}
+        </span>`;
+      };
+
+      const listB = (dayIndex, saved) => {
+        const day = DAYS[dayIndex];
+        const rows = [...day.outages]
+          .sort((one, other) => isMine(other, saved) - isMine(one, saved))
+          .map(
+            outage =>
+              `<li class="${isMine(outage, saved) ? 'mine' : ''}"><span class="time">${range(outage)}</span> ${streets(outage, saved, text => `<span class="hit">${text}</span>`)}</li>`
+          )
+          .join('');
+
+        return `<h2>${day.long}</h2>${rows ? `<ul>${rows}</ul>` : '<p class="numbers">Nema prekida na cijelom području.</p>'}`;
+      };
+
+      const popupB = (saved, theme) => {
+        const hasHit = saved.includes('Ozaljska');
+        const picked = hasHit ? 1 : 0;
+        const answer = hasHit
+          ? `<h1>Ozaljska, sutra od 09:00 do 10:00</h1><p>Brojevi 1–24, obje strane. Planirani radovi.</p>`
+          : `<h1>Do subote nema najavljenih prekida</h1><p>Ilica, Savska</p>`;
+        const hours = [6, 9, 12, 15, 18]
+          .map(hour => `<span style="left:${toPercent(hour)}%">${hour}</span>`)
+          .join('');
+        const days = DAYS.map(
+          (day, index) =>
+            `<button class="day" data-day="${index}" aria-pressed="${index === picked}"><span class="day-name">${day.name}</span>${track(day, index, saved)}</button>`
+        ).join('');
+
+        return `<div class="popup b ${theme}" data-saved="${saved.join()}">
+          <div class="top"><span>${STATION}</span>${ACTIONS}</div>
+          <div class="answer">${answer}</div>
+          <div class="hours"><span></span><div>${hours}</div></div>
+          ${days}
+          <div class="list">${listB(picked, saved)}</div>
+          <div class="foot">Provjereno u 08:12 na <a href="#">hep.hr</a></div>
+        </div>`;
+      };
+
+      const popupC = (saved, theme, isOpen) => {
+        const answer = saved.includes('Ozaljska')
+          ? `<h1>Ozaljska: sutra bez&nbsp;struje <span class="time">od 09:00 do 10:00</span></h1><p>Brojevi 1–24, obje strane. Planirani radovi.</p>`
+          : `<h1>Do subote nema najavljenih prekida</h1><p>Vaše ulice, provjereno u 08:12</p>`;
+        const rows = saved
+          .map(street => {
+            const cells = DAYS.map(day => {
+              const hit = day.outages.find(outage => isMine(outage, [street]));
+
+              return hit
+                ? `<td><span class="window is-out"></span>${hit.time.map(toShortTime).join('–')} h</td>`
+                : `<td><span class="window" role="img" aria-label="nema prekida"></span></td>`;
+            }).join('');
+
+            return `<tr><th scope="row">${street}</th>${cells}</tr>`;
+          })
+          .join('');
+        const days = DAYS.map(day => {
+          const items = day.outages
+            .map(
+              outage =>
+                `<li><span>${range(outage)}</span><span>${streets(outage, saved, text => `<span class="hit">${text}</span>`)}</span></li>`
+            )
+            .join('');
+
+          return `<h3>${day.long}</h3>${items ? `<ul>${items}</ul>` : '<p class="none">Nema prekida.</p>'}`;
+        }).join('');
+
+        return `<div class="popup c ${theme}">
+          <div class="answer">${answer}</div>
+          <table>
+            <thead><tr><th></th>${DAYS.map(day => `<th scope="col">${day.column}</th>`).join('')}</tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+          <details ${isOpen ? 'open' : ''}><summary>Svi prekidi, ${STATION} (8)</summary>${days}</details>
+          <div class="foot"><a href="#">Otvori hep.hr</a>${ACTIONS}</div>
+        </div>`;
+      };
+
+      const AREA = `<select aria-label="Distribucijsko područje"><option>Elektra Zagreb</option></select>`;
+      const UNIT = `<select aria-label="Terenska jedinica"><option>Elektra Zagreb</option></select>`;
+      const CHECKS = `
+        <label class="check"><input type="checkbox" checked />Prikaži i sljedeća tri dana</label>
+        <label class="check"><input type="checkbox" checked />Obavijesti me o prekidu</label>`;
+
+      const settingsA = `<div class="settings a">
+        <div class="field"><span class="label">Distribucijsko područje</span>${AREA}</div>
+        <div class="field"><span class="label">Terenska jedinica</span>${UNIT}</div>
+        <div class="field"><span class="label">Moje ulice ili mjesta</span>
+          <textarea rows="4" aria-label="Moje ulice ili mjesta">Ozaljska\nIlica\nSavska</textarea>
+          <p class="hint">Svaku upišite u novi red.</p></div>
+        ${CHECKS}
+        <button class="save">Spremi</button>
+      </div>`;
+
+      const settingsB = `<div class="settings b">
+        <div class="field"><span class="label">Područje</span>${AREA}</div>
+        <div class="field"><span class="label">Jedinica</span>${UNIT}</div>
+        <div class="field"><span class="label">Moje ulice</span>
+          <input type="text" aria-label="Moje ulice ili mjesta" value="Ozaljska, Ilica, Savska" />
+          <p class="hint">Može i mjesto. Odvojite zarezom.</p></div>
+        <div class="indent">${CHECKS}<button class="save">Spremi</button></div>
+      </div>`;
+
+      const settingsC = `<div class="settings c">
+        <div class="field"><span class="label">Moje ulice ili mjesta</span>
+          <ul class="streets">${WITH_HIT.map(street => `<li>${street}<button class="text-action">Ukloni</button></li>`).join('')}</ul>
+          <div class="add"><input type="text" aria-label="Nova ulica ili mjesto" placeholder="npr. Vukovarska" /><button>Dodaj</button></div></div>
+        <div class="field"><span class="label">Distribucijsko područje</span>${AREA}</div>
+        <div class="field"><span class="label">Terenska jedinica</span>${UNIT}</div>
+        ${CHECKS}
+        <button class="save">Spremi</button>
+      </div>`;
+
+      const svg = (size, content) =>
+        `<svg width="${size}" height="${size}" viewBox="0 0 32 32" aria-hidden="true">${content}</svg>`;
+
+      const boltIcon = size =>
+        svg(
+          size,
+          `<path d="M3 1h29l-3 30H0Z" fill="#ffe04a" />
+          <path d="M18 4 8 16.5h15L21.5 13h-4L21 4ZM9.5 19.5h5L12 28.5l10.5-9Z" fill="#1d1d1b" />`
+        );
+
+      const plugIcon = size =>
+        svg(
+          size,
+          `<path d="M8 1h4v9h8V1h4v9h4v6a12 12 0 0 1-10 11.8V32h-4v-4.2A12 12 0 0 1 4 16v-6h4Z" fill="#e2500f" />`
+        );
+
+      const houseIcon = size =>
+        svg(
+          size,
+          `<path d="M4 10 16 1l12 9v21H4Z" fill="#8d3f26" />
+          <path d="M8 12h6.5v7H8zM17.5 12H24v7h-6.5zM8 21.5h6.5v7H8z" fill="#ffd34d" />
+          <path d="M17.5 21.5H24v7h-6.5z" fill="#2a130b" />`
+        );
+
+      const iconBoard = (icon, badge) => {
+        const toolbar = theme =>
+          `<div class="toolbar on-${theme}"><img src="../public/icons/no_power16.png" width="16" height="16" alt="" />${icon(16)}<span class="with-badge">${icon(16)}<b style="${badge}">1</b></span>${icon(32)}</div>`;
+
+        return `<div class="icons">${toolbar('light')}${toolbar('dark')}<div class="icon-large">${icon(48)}${icon(128)}</div></div>`;
+      };
+
+      const figure = (caption, content) =>
+        `<figure><figcaption>${caption}</figcaption>${content}</figure>`;
+
+      const direction = (title, text, figures) =>
+        `<section class="direction"><h2>${title}</h2><p>${text}</p><div class="shots">${figures.join('')}</div></section>`;
+
+      const GROUND = 186;
+      const SCENE_WIDTH = 400;
+      const HOUSE_GAP = 9;
+      const FRONTS = [
+        { height: 116, roof: 'gable', color: 'ochre' },
+        { height: 132, roof: 'hip', color: 'slate' },
+        { height: 110, roof: 'mansard', color: 'rose' },
+        { height: 124, roof: 'gable', color: 'sage' },
+        { height: 112, roof: 'hip', color: 'brick' }
+      ];
+      const ROOF_HEIGHTS = { gable: 30, hip: 20, mansard: 28 };
+
+      const rect = (className, x, y, width, height, order = 0) =>
+        `<rect class="${className}" x="${x}" y="${y}" width="${width}" height="${height}" style="--order:${order}" />`;
+
+      const windowAt = (center, y, width, height, order) =>
+        [
+          rect('trim', center - width / 2 - 2, y - 2, width + 4, height + 4),
+          rect('pane', center - width / 2, y, width, height, order),
+          rect('bar', center - 0.6, y, 1.2, height),
+          rect('bar', center - width / 2, y + height * 0.32, width, 1.2),
+          rect('trim', center - width / 2 - 3.5, y + height + 2, width + 7, 2)
+        ].join('');
+
+      const roofShape = (roof, x, top, width) => {
+        const peak = top - ROOF_HEIGHTS[roof];
+        const inset = roof === 'gable' ? width / 2 : roof === 'hip' ? 16 : 9;
+
+        return `${rect('roof', x + width * 0.68, roof === 'gable' ? peak + 1 : peak - 7, 9, 18)}
+          ${rect('pole', x + width / 2 - 1, peak - 9, 2, 12)}
+          <path class="roof" d="M${x - 5} ${top}L${x + inset} ${peak}H${x + width - inset}L${x + width + 5} ${top}Z" />
+          ${roof === 'mansard' ? windowAt(x + width / 2, top - 20, 12, 14, 9) : ''}`;
+      };
+
+      const houseShape = (index, x, width) => {
+        const { height, roof, color } = FRONTS[index % FRONTS.length];
+        const top = GROUND - height;
+        const columns = Math.max(2, Math.floor((width - 8) / 30));
+        const step = width / columns;
+        const floors = Math.floor((height - 44) / 32);
+        const centers = Array.from(
+          { length: columns },
+          (_, column) => x + step * (column + 0.5)
+        );
+        const doorColumn = index % columns;
+        const upper = Array.from({ length: floors }, (_, floor) =>
+          centers.map((center, column) =>
+            windowAt(center, top + 13 + floor * 33, 13, 20, floor * columns + column)
+          )
+        ).flat();
+        const lower = centers.map((center, column) =>
+          column === doorColumn
+            ? `${rect('trim', center - 10, GROUND - 34, 20, 34)}${rect('door', center - 7.5, GROUND - 31, 15, 31)}`
+            : windowAt(center, GROUND - 32, 15, 18, floors * columns + column)
+        );
+        const ladderX = x + width - 33;
+
+        return `<rect class="front" x="${x}" y="${top}" width="${width}" height="${height}" style="--front:var(--${color});--order:6" />
+          ${roofShape(roof, x, top, width)}
+          ${rect('trim', x - 3, top, width + 6, 4)}
+          ${rect('trim', x, GROUND - 42, width, 2)}
+          ${upper.join('')}${lower.join('')}
+          <path class="works" d="M${ladderX} ${GROUND}l15 -${height - 18}M${ladderX + 12} ${GROUND}l15 -${height - 18}${Array.from({ length: 8 }, (_, rung) => `M${ladderX + 1.6 + rung * 1.75} ${GROUND - 11 - rung * 11.5}h12`).join('')}" />`;
+      };
+
+      const wirePoint = (index, x, width) => {
+        const { height, roof } = FRONTS[index % FRONTS.length];
+
+        return [x + width / 2, GROUND - height - ROOF_HEIGHTS[roof] - 9];
+      };
+
+      const tree = x =>
+        `<g class="leaf">${rect('pole', x - 2, GROUND - 30, 4, 30)}<ellipse cx="${x}" cy="${GROUND - 50}" rx="19" ry="27" /></g>`;
+
+      const streetScene = saved => {
+        const width = Math.min(
+          saved.length === 1 ? 150 : 124,
+          (SCENE_WIDTH - 30 - HOUSE_GAP * (saved.length - 1)) / saved.length
+        );
+        const start =
+          (SCENE_WIDTH - saved.length * width - (saved.length - 1) * HOUSE_GAP) / 2;
+        const lefts = saved.map((_, index) => start + index * (width + HOUSE_GAP));
+        const points = [
+          [6, 62],
+          ...lefts.map((x, index) => wirePoint(index, x, width)),
+          [SCENE_WIDTH - 6, 62]
+        ];
+        const houses = lefts
+          .map((x, index) => {
+            const [fromX, fromY] = points[index];
+            const [toX, toY] = points[index + 1];
+            const sag = Math.max(fromY, toY) + 12;
+
+            return `<g data-house="${index}">
+              <path class="wire joined" d="M${fromX} ${fromY}Q${(fromX + toX) / 2} ${sag} ${toX} ${toY}" />
+              ${houseShape(index, x, width)}
+              <g class="fault">
+                <path class="wire" d="M${fromX} ${fromY}q16 24 8 66M${toX} ${toY}q-${width / 4} 6 -${width / 2 + 6} 34q-9 12 -5 34" />
+                <path class="spark" d="M${toX - width / 2 - 11} ${toY + 72}l-7 11h6l-4 12 12-15h-6l5-8Z" />
+              </g>
+            </g>`;
+          })
+          .join('');
+        const [lastX, lastY] = points.at(-2);
+        const [endX, endY] = points.at(-1);
+
+        return {
+          width,
+          svg: `<svg class="street" viewBox="0 0 ${SCENE_WIDTH} ${GROUND}" aria-hidden="true">
+            <path class="far" d="M0 186V128h26v-18l15-13 15 13v22h20V98h38v26h20V92l7-34 7 34v36h40v-18h34v14h22v-26l17-14 17 14v34h26v-22h30v18h24V104l16-12 16 12v82Z" />
+            ${rect('pole', 4, 58, 4, 128)}${rect('pole', 0, 66, 14, 2.5)}
+            ${rect('pole', SCENE_WIDTH - 8, 58, 4, 128)}${rect('pole', SCENE_WIDTH - 14, 66, 14, 2.5)}
+            ${start > 60 ? tree(start / 2 + 6) + tree(SCENE_WIDTH - start / 2 - 6) : ''}
+            <path class="wire" d="M${lastX} ${lastY}Q${(lastX + endX) / 2} ${Math.max(lastY, endY) + 12} ${endX} ${endY}" />
+            ${houses}
+          </svg>`
+        };
+      };
+
+      const STREET_SCENES = [];
+
+      const popupD = ({ saved, days, picked, headline, detail, theme = 'light', checkedAt = '08:12', isOpen }) => {
+        const { width, svg } = streetScene(saved);
+        const id = STREET_SCENES.push({ saved, days, picked }) - 1;
+        const names = saved
+          .map(
+            street =>
+              `<li style="width:${width + HOUSE_GAP}px">${street}<span></span></li>`
+          )
+          .join('');
+        const tabs = days
+          .map((day, index) => {
+            const hasHit = day.outages.some(outage => isMine(outage, saved));
+
+            return `<button data-scene-day="${index}" aria-pressed="false">${hasHit ? '<i></i>' : ''}${day.name}</button>`;
+          })
+          .join('');
+        const list = days
+          .map(day => {
+            const items = day.outages
+              .map(
+                outage =>
+                  `<li><span>${range(outage)}</span><span>${streets(outage, saved, text => `<mark>${text}</mark>`)}</span></li>`
+              )
+              .join('');
+
+            return `<h3>${day.long}</h3>${items ? `<ul>${items}</ul>` : '<p class="none">Nema prekida.</p>'}`;
+          })
+          .join('');
+        const count = days.reduce((sum, day) => sum + day.outages.length, 0);
+
+        return `<div class="popup d ${theme}" data-scene="${id}">
+          <div class="scene"><div class="answer"><h1>${headline}</h1><p>${detail}</p></div>${svg}</div>
+          <ul class="names ${saved.length > 4 ? 'is-dense' : ''}">${names}</ul>
+          <div class="days">${tabs}</div>
+          <details ${isOpen ? 'open' : ''}><summary>Svi prekidi, ${STATION} (${count})</summary>${list}</details>
+          <div class="foot"><span><a href="#">hep.hr</a> u ${checkedAt}</span>${ACTIONS}</div>
+        </div>`;
+      };
+
+      const showDay = (popup, dayIndex) => {
+        const { saved, days } = STREET_SCENES[Number(popup.dataset.scene)];
+
+        popup.querySelectorAll('[data-scene-day]').forEach((tab, index) => {
+          tab.setAttribute('aria-pressed', String(index === dayIndex));
+        });
+        saved.forEach((street, index) => {
+          const hit = days[dayIndex].outages.find(outage => isMine(outage, [street]));
+          const house = popup.querySelector(`[data-house="${index}"]`);
+
+          house.classList.toggle('is-out', !!hit);
+          house.classList.toggle('is-fault', !!hit?.isFault);
+          house.classList.toggle('is-planned', !!hit && !hit.isFault);
+          popup.querySelectorAll('.names span')[index].textContent = hit
+            ? `${hit.time.map(toShortTime).join('–')} h`
+            : '';
+        });
+      };
+
+      const FROM_THURSDAY = [
+        { ...DAYS[1], name: 'Danas', long: 'Danas, četvrtak 24. prosinca' },
+        { ...DAYS[2], name: 'Sutra', long: 'Sutra, petak 25. prosinca' },
+        DAYS[3],
+        { name: 'Nedjelja', long: 'Nedjelja, 27. prosinca', outages: [] }
+      ];
+
+      const TOMORROW = {
+        saved: WITH_HIT,
+        days: DAYS,
+        picked: 1,
+        headline: 'Ozaljska: sutra bez struje <span>od 09:00 do 10:00</span>',
+        detail: 'Brojevi 1–24, obje strane. Planirani radovi.'
+      };
+
+      const liveIcon = isOut => size =>
+        svg(
+          size,
+          `<path d="M4 11 16 1l12 10v20H4Z" fill="${isOut ? '#8f9594' : '#a8472d'}" />
+          <path d="M8 12.5h6.500v7H8zM17.500 12.500H24v7h-6.500zM8 22h6.500v7H8zM17.500 22H24v7h-6.500z" fill="${isOut ? '#1b1e20' : '#ffdb57'}" />`.replaceAll('.500', '.5')
+        );
+
+      const liveIconBoard = () => {
+        const badge = '<b style="background:#1b1e20;color:#fff">1</b>';
+        const toolbar = theme =>
+          `<div class="toolbar on-${theme}"><img src="../public/icons/no_power16.png" width="16" height="16" alt="" />${liveIcon(false)(16)}<span class="with-badge">${liveIcon(true)(16)}${badge}</span>${liveIcon(false)(32)}${liveIcon(true)(32)}</div>`;
+
+        return `<div class="icons">${toolbar('light')}${toolbar('dark')}<div class="icon-large">${liveIcon(false)(96)}${liveIcon(true)(96)}</div></div>`;
+      };
+
+      const streetDirection = () =>
+        direction(
+          'D. Street',
+          'Every saved street is a house. The lights go out in the one that loses power. A ladder means planned works, a broken wire means a fault. Click the days.',
+          [
+            figure('Tomorrow', popupD(TOMORROW)),
+            figure(
+              'Happening now',
+              popupD({
+                saved: WITH_HIT,
+                days: FROM_THURSDAY,
+                picked: 0,
+                headline: 'Ozaljska: bez struje <span>još 40 minuta</span>',
+                detail: 'Do 10:00, ako radovi završe na vrijeme.',
+                checkedAt: '09:05'
+              })
+            ),
+            figure(
+              'Nothing on your streets',
+              popupD({
+                saved: ['Ilica', 'Savska', 'Maksimirska'],
+                days: DAYS,
+                picked: 0,
+                headline: 'Do subote nema <span>najavljenih prekida</span>',
+                detail: 'Dobit ćete obavijest ako se to promijeni.'
+              })
+            ),
+            figure('Dark', popupD({ ...TOMORROW, theme: 'dark' })),
+            figure(
+              'One street, fault',
+              popupD({
+                saved: ['Strohalov prilaz'],
+                days: DAYS,
+                picked: 0,
+                headline: 'Strohalov prilaz: danas bez struje od 08:30 do 10:00',
+                detail: 'Brojevi 2–6, parni. Kvar.'
+              })
+            ),
+            figure(
+              'Five streets, three affected, list open',
+              popupD({
+                saved: ['Antunovac', 'Ozaljska', 'Trg Dragutina Domjanića', 'Ilica', 'Savska'],
+                days: DAYS,
+                picked: 1,
+                headline: 'Antunovac: danas bez struje <span>od 09:00 do 10:00</span>',
+                detail: 'Zatim sutra: Ozaljska, Trg Dragutina Domjanića.',
+                isOpen: true
+              })
+            ),
+            figure('Toolbar icon: today, lit, dark when your street is out today', liveIconBoard())
+          ]
+        );
+
+      const ICON_CAPTION = 'Icon: today, new, with badge, 32, 48, 128';
+
+      document.getElementById('board').innerHTML = [
+        streetDirection(),
+        direction(
+          'A. Sentence',
+          'The answer is one sentence. Below it is the notice as text, with your street marked the way you would mark it on paper.',
+          [
+            figure('Your street is affected', popupA(WITH_HIT, 'light')),
+            figure('Nothing on your streets', popupA(ALL_CLEAR, 'light')),
+            figure('Dark', popupA(WITH_HIT, 'dark')),
+            figure('Settings', settingsA),
+            figure(
+              ICON_CAPTION,
+              iconBoard(boltIcon, 'background:#ffe04a;color:#1d1d1b')
+            )
+          ]
+        ),
+        direction(
+          'B. Day line',
+          'Four days against the clock. Orange is yours, gray is the rest of the area, the vertical line is now. Click a day to read its list.',
+          [
+            figure('Your street is affected', popupB(WITH_HIT, 'light')),
+            figure('Nothing on your streets', popupB(ALL_CLEAR, 'light')),
+            figure('Dark', popupB(WITH_HIT, 'dark')),
+            figure('Settings', settingsB),
+            figure(
+              ICON_CAPTION,
+              iconBoard(plugIcon, 'background:#17202a;color:#fff')
+            )
+          ]
+        ),
+        direction(
+          'C. Windows',
+          'One row per street, one window per day. A lit window has power, a dark one shows when it goes out. The area list opens on click.',
+          [
+            figure('Your street is affected', popupC(WITH_HIT, 'light', false)),
+            figure('Nothing on your streets', popupC(ALL_CLEAR, 'light', false)),
+            figure('Dark, area list open', popupC(WITH_HIT, 'dark', true)),
+            figure('Settings', settingsC),
+            figure(
+              ICON_CAPTION,
+              iconBoard(houseIcon, 'background:#26231f;color:#fff')
+            )
+          ]
+        )
+      ].join('');
+
+      setTimeout(() => {
+        document.querySelectorAll('.popup.d').forEach(popup => {
+          showDay(popup, STREET_SCENES[Number(popup.dataset.scene)].picked);
+        });
+      }, 700);
+
+      document.addEventListener('click', event => {
+        const day = event.target.closest('.b .day');
+
+        const sceneDay = event.target.closest('[data-scene-day]');
+
+        if (sceneDay) {
+          showDay(sceneDay.closest('.popup'), Number(sceneDay.dataset.sceneDay));
+        }
+
+        if (event.target.closest('a[href="#"]')) {
+          event.preventDefault();
+        }
+
+        if (!day) {
+          return;
+        }
+
+        const popup = day.closest('.popup');
+
+        popup
+          .querySelectorAll('.day')
+          .forEach(other =>
+            other.setAttribute('aria-pressed', String(other === day))
+          );
+        popup.querySelector('.list').innerHTML = listB(
+          Number(day.dataset.day),
+          popup.dataset.saved.split(',')
+        );
+      });
+    </script>
+  </body>
+</html>
