@@ -131,6 +131,14 @@
       }
     }
   },
+  "answerNoMore": {
+    "message": "Do $DAY$ više nema najavljenih prekida",
+    "placeholders": {
+      "day": {
+        "content": "$1"
+      }
+    }
+  },
   "answerClearToday": {
     "message": "Danas nema najavljenih prekida"
   },

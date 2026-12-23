@@ -131,6 +131,14 @@
       }
     }
   },
+  "answerNoMore": {
+    "message": "No more outages announced through $DAY$",
+    "placeholders": {
+      "day": {
+        "content": "$1"
+      }
+    }
+  },
   "answerClearToday": {
     "message": "No outages announced for today"
   },

@@ -105,7 +105,10 @@ export const Answer = ({
   const lastDate = getSearchDates(cache.futureSearch, cache.today).at(-1);
   const heading =
     cache.futureSearch && lastDate
-      ? localize('answerClear', formatDayUntil(lastDate))
+      ? localize(
+          endedOutage ? 'answerNoMore' : 'answerClear',
+          formatDayUntil(lastDate)
+        )
       : localize(endedOutage ? 'answerNoMoreToday' : 'answerClearToday');
 
   return (

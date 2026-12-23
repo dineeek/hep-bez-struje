@@ -131,6 +131,14 @@
       }
     }
   },
+  "answerNoMore": {
+    "message": "$DAY$ nincs több bejelentett áramszünet",
+    "placeholders": {
+      "day": {
+        "content": "$1"
+      }
+    }
+  },
   "answerClearToday": {
     "message": "Mára nincs bejelentett áramszünet"
   },

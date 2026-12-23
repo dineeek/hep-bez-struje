@@ -131,6 +131,14 @@
       }
     }
   },
+  "answerNoMore": {
+    "message": "Do $DAY$ ni več napovedanih izpadov elektrike",
+    "placeholders": {
+      "day": {
+        "content": "$1"
+      }
+    }
+  },
   "answerClearToday": {
     "message": "Danes ni napovedanih izpadov elektrike"
   },

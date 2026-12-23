@@ -131,6 +131,14 @@
       }
     }
   },
+  "answerNoMore": {
+    "message": "Bis $DAY$ keine weiteren Stromausfälle angekündigt",
+    "placeholders": {
+      "day": {
+        "content": "$1"
+      }
+    }
+  },
   "answerClearToday": {
     "message": "Heute keine Stromausfälle angekündigt"
   },

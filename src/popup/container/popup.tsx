@@ -1,5 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { IOutage } from '../../models';
 import { ErrorBoundary } from '../../shared/ErrorBoundary';
 import { setUpDocument } from '../../shared/set-up-document';
 import {
@@ -11,7 +12,8 @@ import {
   getStationLabel,
   groupOutagesByDay,
   hasOutageEnded,
-  localize
+  localize,
+  readTimeRange
 } from '../../utils';
 import { Answer, OutageList } from '../components';
 import './popup.css';
@@ -20,6 +22,9 @@ import { useOutages } from './use-outages';
 const openOptions = (): void => {
   chrome.runtime.openOptionsPage();
 };
+
+const readEnd = (outage: IOutage): string =>
+  readTimeRange(outage.time)?.end ?? '';
 
 const Popup = () => {
   const { preferences, cache, isRefreshing, hasFailed, refresh } = useOutages();
@@ -56,6 +61,7 @@ const Popup = () => {
   const userOutages = allUserOutages.filter(outage => !hasOutageEnded(outage));
   const endedOutage = allUserOutages
     .filter(outage => hasOutageEnded(outage))
+    .sort((one, other) => readEnd(one).localeCompare(readEnd(other)))
     .at(-1);
 
   return (
