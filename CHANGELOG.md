@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.2.0
+
+### UI
+
+- The popup opens with the answer: whether and when a street or place you saved
+  loses power. During an outage it shows when the power should be back.
+- All outages of your station follow in one list, with your street highlighted
+- HEP's text is easier to read: names are no longer in capitals, "par" and "nep"
+  are spelled out, and a settlement that HEP writes twice shows once
+- Outages that ended earlier today are gray
+- Refresh and settings stay in view while you scroll
+- Settings take one street or place per line
+- New icon, and a black badge in place of the red one
+
+### Stack
+
+- The Libre Franklin font ships with the extension
+
 ## 2.1.0
 
 ### Fixes
