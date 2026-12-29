@@ -35,7 +35,8 @@ Available at
   grouped by day
 - Today only, or today and the next three days
 - Highlight and toolbar badge for outages on your streets or in your places. You
-  can save several, and they match without diacritics or capitals.
+  can save several, and they match without diacritics or capitals. A name needs
+  at least three letters.
 - Background check every three hours, with an optional desktop notification
 - The last result is kept locally, so the popup opens without waiting for HEP
 - Light and dark theme
@@ -79,6 +80,12 @@ Node comes from `.nvmrc`. Run `npx playwright install chromium` once before
    permission needs a justification in its privacy section before the item can
    be submitted.
 5. `npm run screenshots` writes the 1280x800 store images to `assets/store/`.
+   The store icon is `assets/icons/icon.png`, drawn in `assets/icons/icon.svg`.
+
+## Design
+
+`design/redesign-directions.html` holds the four popup directions drawn for
+2.2.0. The extension uses direction A.
 
 ## Permissions
 
@@ -98,3 +105,6 @@ Contributions and upgrade ideas are welcome!
 MIT License
 
 Copyright (c) 2026 Dino Klicek
+
+The Libre Franklin font is licensed under the SIL Open Font License, see
+`public/licenses/libre-franklin-OFL.txt`.
